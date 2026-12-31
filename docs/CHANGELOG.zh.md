@@ -1,3 +1,29 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | **中文** | [العربية](CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – 2027 新年特别版 (v4.0.0)
+
+### ✨ 新功能
+- **重复文件查找与清理 (`[22]`)**: 两阶段精确检测（字节大小 + **SHA-256** 校验），支持移至回收站、保留最旧/最新、系统目录保护和 CSV 导出。
+- **大文件查找器 (`[23]`)**: 扫描文件夹或 `C:\` 盘，列出最大的 20 个文件（≥50 MB 至 ≥1 GB），支持移至回收站、在资源管理器中打开和 CSV 导出。
+- **磁盘健康 / S.M.A.R.T. (`[5]`)**: 显示物理磁盘型号、介质类型（SSD/HDD/NVMe）、健康状态、温度（°C）及磨损度（%）。
+- **创建系统还原点 (`[6]`)**: 一键创建 Windows 还原点，自动处理 24 小时频率限制。
+- **隐私与遥测调整 (`[11]`)**: 可逆开关控制 Telemetry、广告 ID 和开始菜单推荐。
+- **启动项管理器 (`[13]`)**: 交互式查看和开关注册表（`HKCU`/`HKLM`）及 Startup 文件夹启动项。
+- **RAM/CPU 进程监控 (`[14]`)**: 显示内存占用前 12 个进程，支持受保护的 PID 结束操作。
+- **Ping 与延迟测试 (`[27]`)**: 测试到网关、Cloudflare（`1.1.1.1`）、Google（`8.8.8.8`）和 Quad9（`9.9.9.9`）的延迟和丢包率。
+
+### 🎨 现代化终端 UI/UX
+- **对称双栏菜单**: 6 大分类、顺序编号 `1`–`28`（左 14 / 右 14），顶部栏提供 `[L]` 与 `[29]`。
+- **动态 `ncexs` 横幅与实时时钟**: 柔和流光效果 ASCII 标志，实时显示日期时间与系统状态。
+
+### 🐛 修复与改进
+- **增强型浏览器缓存清理**: 支持 Chrome/Edge 所有配置档及 Brave、Vivaldi、Opera/GX 和 Firefox，仅清理缓存不碰 Cookie 与登录信息。
+- **垃圾清理与电源菜单升级**: 新增 `Remove-PathItemsSafely`、Delivery Optimization、CrashDumps、着色器缓存，以及 **Power Saver** 和 **Ultimate Performance** 模式。
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | **中文** | [العربية](CHANGELOG.ar.md)

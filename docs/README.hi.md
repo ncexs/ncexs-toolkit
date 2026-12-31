@@ -1,4 +1,4 @@
-﻿# 🧰 ncexs Toolkit (NT)
+# 🧰 ncexs Toolkit (NT)
 
 🌐 [English](../README.md) | [Bahasa Indonesia](README.id.md) | [Basa Jawa](README.jv.md) | [Basa Sunda](README.su.md) | **हिन्दी** | [Русский](README.ru.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [العربية](README.ar.md)
 
@@ -8,7 +8,7 @@
 [![Windows](https://img.shields.io/badge/Windows-7%2B-0078D4?style=flat&logo=windows)](#)
 [![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5D2D8C?style=flat&logo=powershell)](#)
 
-✨ **ऑल-इन-वन विंडोज टूलकिट** – एक शानदार टर्मिनल-आधारित डैशबोर्ड के माध्यम से अपने पीसी को साफ, अनुकूलित और बनाए रखने के लिए सरल, तेज और सुरक्षित उपकरण।
+✨ **ऑल-इन-वन विंडोज टूलकिट (v4.0.0 New Year 2027 Edition)** – एक शानदार टर्मिनल-आधारित डैशबोर्ड के माध्यम से अपने पीसी को साफ, अनुकूलित और बनाए रखने के लिए सरल, तेज और सुरक्षित उपकरण।
 
 ---
 

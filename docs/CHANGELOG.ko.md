@@ -1,3 +1,29 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | **한국어** | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – 2027 새해 스페셜 에디션 (v4.0.0)
+
+### ✨ 새로운 기능
+- **중복 파일 찾기 및 정리 (`[22]`)**: 2단계 정밀 감지(바이트 크기 + **SHA-256** 해시)로 휴지통 이동, 오래된/최신 파일 유지, 시스템 폴더 보호, CSV 내보내기 지원.
+- **대용량 파일 찾기 (`[23]`)**: 폴더 또는 `C:\` 드라이브에서 가장 큰 20개 파일(≥50 MB~≥1 GB)을 찾아 휴지통 이동, Explorer 열기, CSV 내보내기 지원.
+- **디스크 상태 / S.M.A.R.T. (`[5]`)**: 물리 디스크 모델, 미디어 유형(SSD/HDD/NVMe), 상태, 온도(°C), 마모도(%) 표시.
+- **시스템 복원 지점 생성 (`[6]`)**: Windows 24시간 제한 자동 처리가 포함된 원클릭 복원 지점 생성.
+- **개인정보 및 원격 측정 설정 (`[11]`)**: Telemetry, 광고 ID, 시작 메뉴 추천 항목의 되돌리기 가능한 토글.
+- **시작 프로그램 관리자 (`[13]`)**: 레지스트리(`HKCU`/`HKLM`) 및 Startup 폴더 항목 ON/OFF 전환.
+- **상위 RAM/CPU 프로세스 모니터 (`[14]`)**: 보호된 PID 종료 기능과 함께 메모리 상위 12개 프로세스 표시.
+- **Ping 및 지연 시간 테스트 (`[27]`)**: Gateway, Cloudflare(`1.1.1.1`), Google(`8.8.8.8`), Quad9(`9.9.9.9`) 대상 지연 시간/패킷 손실 측정.
+
+### 🎨 모던 터미널 UI/UX
+- **대칭 2열 메뉴**: 6개 카테고리, 순차 번호 `1`–`28`(좌 14 / 우 14), 상단 바 `[L]` 및 `[29]`.
+- **애니메이션 `ncexs` 배너 및 실시간 시계**: 부드러운 시머 효과 ASCII 로고와 실시간 날짜/시간 및 시스템 상태.
+
+### 🐛 수정 및 개선
+- **브라우저 캐시 클리너 확장**: Chrome/Edge 모든 프로필 및 Brave, Vivaldi, Opera/GX, Firefox 캐시 전용 정리(쿠키/로그인 유지).
+- **정크 클리너 및 전원 메뉴 업그레이드**: `Remove-PathItemsSafely`, Delivery Optimization, CrashDumps, 셰이더 캐시, **Power Saver** 및 **Ultimate Performance** 추가.
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | **한국어** | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)

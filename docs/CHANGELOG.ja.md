@@ -1,3 +1,29 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | **日本語** | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – ニューイヤー 2027 スペシャルエディション (v4.0.0)
+
+### ✨ 新機能
+- **重複ファイル検索＆クリーナー (`[22]`)**: 2段階検出（バイトサイズ + **SHA-256** ハッシュ）で高精度に重複を特定。ごみ箱移動、最古/最新保持、システムフォルダ保護、CSVエクスポート対応。
+- **大容量ファイル検索 (`[23]`)**: フォルダまたは `C:\` の上位20件（≥50 MB〜≥1 GB）を表示し、ごみ箱移動・Explorerで開く・CSV出力に対応。
+- **ディスク健康状態 / S.M.A.R.T. (`[5]`)**: 物理ディスクのモデル、メディア種別（SSD/HDD/NVMe）、健康状態、温度（°C）、摩耗率（%）を表示。
+- **システムの復元ポイント作成 (`[6]`)**: Windowsの24時間制限に自動対応するワンクリック復元ポイント作成。
+- **プライバシー＆テレメトリ設定 (`[11]`)**: Telemetry、広告ID、スタートメニューのおすすめを可逆的にON/OFF切替。
+- **スタートアップマネージャー (`[13]`)**: レジストリ（`HKCU`/`HKLM`）とStartupフォルダ項目のON/OFF管理。
+- **RAM/CPUプロセスモニター (`[14]`)**: メモリ消費上位12プロセスを表示し、保護付きPID終了に対応。
+- **Ping＆レイテンシテスター (`[27]`)**: Gateway、Cloudflare（`1.1.1.1`）、Google（`8.8.8.8`）、Quad9（`9.9.9.9`）の遅延・パケットロス測定。
+
+### 🎨 ターミナル UI/UX の刷新
+- **対称2カラムメニュー**: 6カテゴリ・連番 `1`〜`28`（左14 / 右14）、上部バーに `[L]` と `[29]` を配置。
+- **アニメーション `ncexs` バナー＆ライブ時計**: 控えめなシマー効果付きASCIIロゴとリアルタイム日時・システム状態表示。
+
+### 🐛 修正と改善
+- **ブラウザキャッシュクリーナー強化**: Chrome/Edgeの全プロファイルに加え Brave・Vivaldi・Opera/GX・Firefox のキャッシュのみを削除（Cookieやログイン情報は保持）。
+- **ジャンククリーナー＆電源メニュー拡張**: `Remove-PathItemsSafely`、Delivery Optimization、CrashDumps、GPUシェーダーキャッシュ、**Power Saver**・**Ultimate Performance** を追加。
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | **日本語** | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)

@@ -1,3 +1,29 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | **हिन्दी** | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – न्यू ईयर 2027 स्पेशल एडिशन (v4.0.0)
+
+### ✨ नई सुविधाएँ
+- **डुप्लिकेट फ़ाइल फ़ाइंडर और क्लीनर (`[22]`)**: 2-स्टेज सटीक डिटेक्शन (बाइट साइज़ + **SHA-256** सत्यापन), Recycle Bin विकल्प, सबसे पुरानी/नई फ़ाइल रखें, सिस्टम फ़ोल्डर सुरक्षा और CSV एक्सपोर्ट।
+- **लार्ज फ़ाइल फ़ाइंडर (`[23]`)**: फ़ोल्डर या `C:\` ड्राइव में 20 सबसे बड़ी फ़ाइलें (≥50 MB से ≥1 GB) खोजें, Recycle Bin में भेजें, Explorer में खोलें और CSV एक्सपोर्ट करें।
+- **डिस्क हेल्थ / S.M.A.R.T. (`[5]`)**: डिस्क मॉडल, मीडिया प्रकार (SSD/HDD/NVMe), हेल्थ स्टेटस, तापमान (°C) और वियर (%) दिखाता है।
+- **सिस्टम रिस्टोर पॉइंट क्रिएटर (`[6]`)**: Windows 24-घंटे की लिमिट हैंडलिंग के साथ वन-क्लिक रिस्टोर पॉइंट।
+- **प्राइवेसी और टेलीमेट्री ट्वीक्स (`[11]`)**: Windows Telemetry, Advertising ID और Start Menu सुझावों के लिए रिवर्सिबल टॉगल।
+- **स्टार्टअप मैनेजर (`[13]`)**: `HKCU`/`HKLM` रजिस्ट्री और Startup फ़ोल्डर आइटम्स के लिए इंटरैक्टिव ON/OFF टॉगल।
+- **टॉप RAM/CPU प्रोसेस मॉनिटर (`[14]`)**: सुरक्षित PID टर्मिनेशन के साथ शीर्ष 12 मेमोरी-उपयोग करने वाली प्रक्रियाएँ।
+- **पिंग और लेटेंसी टेस्टर (`[27]`)**: Gateway, Cloudflare (`1.1.1.1`), Google (`8.8.8.8`) और Quad9 (`9.9.9.9`) के लिए लेटेंसी और पैकेट लॉस जाँच।
+
+### 🎨 आधुनिक टर्मिनल UI/UX
+- **सममित 2-कॉलम मेनू**: 6 श्रेणियों में `1`–`28` अनुक्रमिक नंबरिंग (14 बाएँ + 14 दाएँ) और शीर्ष बार में `[L]` व `[29]`।
+- **एनिमेटेड `ncexs` बैनर और लाइव घड़ी**: सॉफ्ट शिमर इफ़ेक्ट वाला ASCII लोगो, लाइव दिनांक/समय और सिस्टम स्टेटस।
+
+### 🐛 सुधार और आधुनिकीकरण
+- **उन्नत ब्राउज़र कैश क्लीनर**: Chrome/Edge की सभी प्रोफ़ाइल के साथ Brave, Vivaldi, Opera/GX और Firefox का कैश-ओनली क्लीनअप (कुकीज़/लॉगिन सुरक्षित)।
+- **जंक क्लीनर और पावर मेनू अपग्रेड**: `Remove-PathItemsSafely`, Delivery Optimization, CrashDumps, Shader कैश, और **Power Saver** व **Ultimate Performance** योजनाएँ।
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | **हिन्दी** | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)

@@ -1,4 +1,4 @@
-﻿# 🧰 ncexs Toolkit (NT)
+# 🧰 ncexs Toolkit (NT)
 
 🌐 [English](../README.md) | [Bahasa Indonesia](README.id.md) | [Basa Jawa](README.jv.md) | **Basa Sunda** | [हिन्दी](README.hi.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [العربية](README.ar.md)
 
@@ -8,7 +8,7 @@
 [![Windows](https://img.shields.io/badge/Windows-7%2B-0078D4?style=flat&logo=windows)](#)
 [![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5D2D8C?style=flat&logo=powershell)](#)
 
-✨ **All-in-One Windows Toolkit** – Pakakas saderhana, gancang, tur aman pikeun meresihan, ngoptimalkeun, sarta ngarawat PC Windows anjeun ngaliwatan dashboard terminal nu hadé pisan.
+✨ **All-in-One Windows Toolkit (v4.0.0 New Year 2027 Edition)** – Pakakas saderhana, gancang, tur aman pikeun meresihan, ngoptimalkeun, sarta ngarawat PC Windows anjeun ngaliwatan dashboard terminal nu hadé pisan.
 
 ---
 

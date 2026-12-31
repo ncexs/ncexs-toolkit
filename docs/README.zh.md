@@ -1,4 +1,4 @@
-﻿# 🧰 ncexs Toolkit (NT)
+# 🧰 ncexs Toolkit (NT)
 
 🌐 [English](../README.md) | [Bahasa Indonesia](README.id.md) | [Basa Jawa](README.jv.md) | [Basa Sunda](README.su.md) | [हिन्दी](README.hi.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | **中文** | [العربية](README.ar.md)
 
@@ -8,7 +8,7 @@
 [![Windows](https://img.shields.io/badge/Windows-7%2B-0078D4?style=flat&logo=windows)](#)
 [![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5D2D8C?style=flat&logo=powershell)](#)
 
-✨ **全能 Windows 工具箱** – 通过精美的命令行控制台界面，简单、快速、安全地清理、优化和维护您的 Windows 电脑。
+✨ **全能 Windows 工具箱 (v4.0.0 New Year 2027 Edition)** – 通过精美的命令行控制台界面，简单、快速、安全地清理、优化和维护您的 Windows 电脑。
 
 ---
 

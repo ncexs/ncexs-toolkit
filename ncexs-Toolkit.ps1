@@ -48,7 +48,7 @@ try { $Host.PrivateData.PromptForegroundColor = $script:Theme.Prompt } catch { W
 
 $script:Translations = @{
     "EN" = @{
-        "Menu_Title" = "ncexs Toolkit $($script:ToolkitVersion)"; "Menu_Option0" = "Compact OS (Save 2-5GB Space)"
+        "Menu_Title" = "ncexs Toolkit $($script:ToolkitVersion)"
         "Menu_Option1" = "System Information"; "Menu_Option2" = "System Health Checker"
         "Menu_Option3" = "One-Click Maintenance"; "Menu_Option4" = "Updates & Drivers Center"
         "Menu_Option5" = "Disk Health (S.M.A.R.T.)"; "Menu_Option6" = "Create System Restore Point"
@@ -124,13 +124,6 @@ $script:Translations = @{
         "Maint_Browser_Confirm" = "Clear caches for Google Chrome, MS Edge, and Firefox?"
         "Maint_Browser_Cleared" = "Cleared cache folder for {0}."
         "Maint_Browser_Success" = "Browser cache cleaning completed. Freed: {0} MB"
-        "Maint_Option1" = "Windows License Status"
-        "Maint_Option2" = "Export PC Audit Report (HTML)"
-        "Maint_Option3" = "One-Click Maintenance"
-        "Maint_Option4" = "Battery Health Analyzer"
-        "Maint_Option5" = "Remote Desktop (RDP) Manager"
-        "Maint_Option6" = "Clear Browser Caches"
-        "Maint_Option7" = "Back to Main Menu"
         "SubMenu_Power" = "POWER & BATTERY UTILITIES"
         "SubMenu_Update" = "UPDATES & DRIVERS CENTER"
         "Health_SFC" = "Running System File Checker (SFC)..."
@@ -199,7 +192,7 @@ $script:Translations = @{
         "Ping_Title" = "PING & LATENCY TESTER"
     };
     "ID" = @{
-        "Menu_Title" = "ncexs Toolkit $($script:ToolkitVersion)"; "Menu_Option0" = "Compact OS (Hemat 2-5GB Ruang)"
+        "Menu_Title" = "ncexs Toolkit $($script:ToolkitVersion)"
         "Menu_Option1" = "Informasi Sistem"; "Menu_Option2" = "Pemeriksa Kesehatan Sistem"
         "Menu_Option3" = "Pemeliharaan Satu Klik"; "Menu_Option4" = "Pusat Update & Driver"
         "Menu_Option5" = "Cek Kesehatan SSD/HDD (SMART)"; "Menu_Option6" = "Buat System Restore Point"
@@ -1937,7 +1930,9 @@ function Get-LiveSystemStatus {
         $sep = " $($script:UI.VLine) "
         $script:CachedSysInfo = "$hostName$sep$ramText$sep$diskText$sep$roleBadge"
     }
-    $clock = Get-Date -Format "dd MMM yyyy HH:mm:ss"
+    $cultureName = if ($script:Language -eq "ID") { "id-ID" } else { "en-US" }
+    $culture = [System.Globalization.CultureInfo]::GetCultureInfo($cultureName)
+    $clock = (Get-Date).ToString("dd MMM yyyy HH:mm:ss", $culture)
     $sep = " $($script:UI.VLine) "
     return "$clock$sep$($script:CachedSysInfo)"
 }
@@ -2616,7 +2611,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         Start-BannerAnimation -StartRow $script:BannerStartRow -StatusRow $script:StatusStartRow -Width 86
         $choice = Read-Host
         switch ($choice) {
-            "0" { Invoke-CompactOS }; "1" { Show-SystemInfo }; "2" { Show-SystemHealthMenu }
+            "1" { Show-SystemInfo }; "2" { Show-SystemHealthMenu }
             "3" { Invoke-OneClickMaintenance }; "4" { Show-UpdateDriverMenu }; "5" { Show-DiskHealth }
             "6" { New-SystemRestorePoint }; "7" { Clear-RAM }; "8" { Invoke-Defragment }
             "9" { Show-PowerMenu }; "10" { Invoke-VisualPerf }; "11" { Show-PrivacyTweaksMenu }
