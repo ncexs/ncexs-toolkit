@@ -1,3 +1,33 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 **English** | [Bahasa Indonesia](docs/CHANGELOG.id.md) | [Basa Jawa](docs/CHANGELOG.jv.md) | [Basa Sunda](docs/CHANGELOG.su.md) | [हिन्दी](docs/CHANGELOG.hi.md) | [Русский](docs/CHANGELOG.ru.md) | [日本語](docs/CHANGELOG.ja.md) | [한국어](docs/CHANGELOG.ko.md) | [中文](docs/CHANGELOG.zh.md) | [العربية](docs/CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – v4.0.0 New Year 2027 Special Edition
+
+### ✨ New Features
+- **Duplicate File Finder & Cleaner (`[22]`)**: 2-stage exact deduplication (byte size + **SHA-256** verification) with folder presets, minimum size filter, Recycle Bin move or permanent delete, keep-oldest/keep-newest strategy, system directory protection, and CSV export. Always keeps at least 1 copy per group.
+- **Large File Finder (`[23]`)**: Scans folders or Drive `C:\` for large files (≥50 MB / 100 MB / 500 MB / 1 GB), displaying the top 20 with Recycle Bin move, Open in Explorer, and CSV export.
+- **Disk Health / S.M.A.R.T. Checker (`[5]`)**: Reports physical disk model, media type (SSD/HDD/NVMe), bus type, health status, temperature (°C), and wear percentage via `Get-PhysicalDisk`.
+- **System Restore Point Creator (`[6]`)**: One-click Windows System Restore Point creation with automatic 24-hour frequency limit handling.
+- **Privacy & Telemetry Tweaks (`[11]`)**: Fully reversible toggles for Windows Telemetry, Advertising ID, and Start Menu suggestions/tips with live status display and restore-to-default option.
+- **Startup Manager (`[13]`)**: Interactive viewer and reversible ON/OFF toggle for Registry (`HKCU`/`HKLM` Run) and Startup folder entries.
+- **Top RAM / CPU Process Monitor (`[14]`)**: Displays top 12 memory-consuming processes with refresh and protected process termination by PID.
+- **Ping & Latency Tester (`[27]`)**: Tests latency and packet loss against your Default Gateway, Cloudflare (`1.1.1.1`), Google (`8.8.8.8`), and Quad9 (`9.9.9.9`).
+
+### 🎨 Modernized Terminal UI/UX
+- **Symmetrical 2-Column Categorized Menu**: Balanced 14 vs 14 items (19 rows each) across 6 logical categories with sequential numbering (`1`–`28`), and `[L] Language` + `[29] Exit` highlighted in the top bar.
+- **Subtle Animated `ncexs` Banner**: Always-visible ASCII logo on the home screen with a smooth monochrome-cyan shimmer sweep while awaiting input.
+- **Live Date, Clock & System Status**: Real-time updating clock alongside hostname, free RAM, free `C:` space, and `ADMIN`/`USER` badge. Consistent `ncexs` header bar with date/time on every sub-menu.
+
+### 🐛 Fixes & Modernization
+- **Enhanced Browser Cache Cleaner**: Expands cache-only cleanup to all Chrome/Edge profiles plus Brave, Vivaldi, Opera/GX, and Firefox without touching cookies, sessions, or saved logins.
+- **Expanded Junk Cleaner**: Added `Remove-PathItemsSafely` helper and targets for Delivery Optimization, CrashDumps/WER, and DirectX/NVIDIA/AMD/Intel shader caches.
+- **Uninstaller & PC Audit Report Upgrades**: Added per-user `HKCU` app detection, deduplicated sorting, HTML encoding for special characters, and dynamic copyright year.
+- **Power Menu Upgrade**: Added **Power Saver** and **Ultimate Performance** (unlock & apply).
+- **Elevation & Locale Fixes**: Added `$PSCommandPath`/`$PSScriptRoot` elevation fallback, `InvariantCulture` byte formatting, `@(...)` single-adapter guard in DNS Changer, localized uptime format, and `Y`/`T` back-navigation on Duplicate Finder subfolder prompt.
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 **English** | [Bahasa Indonesia](docs/CHANGELOG.id.md) | [Basa Jawa](docs/CHANGELOG.jv.md) | [Basa Sunda](docs/CHANGELOG.su.md) | [हिन्दी](docs/CHANGELOG.hi.md) | [Русский](docs/CHANGELOG.ru.md) | [日本語](docs/CHANGELOG.ja.md) | [한국어](docs/CHANGELOG.ko.md) | [中文](docs/CHANGELOG.zh.md) | [العربية](docs/CHANGELOG.ar.md)

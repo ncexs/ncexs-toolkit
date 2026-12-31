@@ -1,3 +1,29 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | **Basa Sunda** | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – Edisi Spesial Taun Anyar 2027 (v4.0.0)
+
+### ✨ Fitur Anyar
+- **Pamilari & Pamersih File Duplikat (`[22]`)**: Deteksi akurat 2 tahap (ukuran byte + verifikasi **SHA-256**) kalawan opsi Recycle Bin, simpen file panglawasna/panganyarna, proteksi folder sistem, sarta ekspor CSV.
+- **Pamilari File Gede (`[23]`)**: Milarian 20 file panggedena (≥50 MB nepi ka ≥1 GB) kalawan opsi pindah ka Recycle Bin, buka di Explorer, sarta ekspor CSV.
+- **Cek Kaséhatan Disk / S.M.A.R.T. (`[5]`)**: Némbongkeun modél disk fisik, tipe média (SSD/HDD/NVMe), status kaséhatan, suhu (°C), sareng *wear* (%).
+- **Nyieun System Restore Point (`[6]`)**: Nyieun titik pamulihan Windows sakali klik kalawan pananganan wates 24 jam.
+- **Privacy & Telemetry Tweaks (`[11]`)**: Toggle *reversible* pikeun Telemetry, Advertising ID, sareng saran Start Menu.
+- **Startup Manager (`[13]`)**: Ngatur ON/OFF éntri startup Registry (`HKCU`/`HKLM`) sareng folder Startup kalawan aman.
+- **Monitor Prosés RAM/CPU (`[14]`)**: Némbongkeun 12 prosés panglobana maké RAM kalawan panutupan PID aman.
+- **Tés Ping & Laténsi (`[27]`)**: Nguji laténsi sareng *packet loss* ka Gateway, Cloudflare (`1.1.1.1`), Google (`8.8.8.8`), sareng Quad9 (`9.9.9.9`).
+
+### 🎨 Pembaruan UI/UX Terminal Modéren
+- **Menu 2 Kolom Simetris**: 6 kategori kalawan nomer urut `1`–`28` (14 kénca + 14 katuhu), sarta `[L]` sareng `[29]` di bar luhur.
+- **Animasi Banner `ncexs` & Jam Real-Time**: Logo ASCII kalawan éfék *shimmer* lemes, tanggal/jam langsung, sareng status sistem.
+
+### 🐛 Perbaikan & Modernisasi
+- **Pamersih Cache Browser**: Ngarojong sadaya profil Chrome/Edge plus Brave, Vivaldi, Opera/GX, sareng Firefox tanpa noél cookies/login.
+- **Junk Cleaner & Menu Daya**: Tambah `Remove-PathItemsSafely`, Delivery Optimization, CrashDumps, shader cache, sarta **Power Saver** sareng **Ultimate Performance**.
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | [Basa Jawa](CHANGELOG.jv.md) | **Basa Sunda** | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)

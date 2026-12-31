@@ -1,4 +1,4 @@
-﻿# 🧰 ncexs Toolkit (NT)
+# 🧰 ncexs Toolkit (NT)
 
 🌐 [English](../README.md) | [Bahasa Indonesia](README.id.md) | [Basa Jawa](README.jv.md) | [Basa Sunda](README.su.md) | [हिन्दी](README.hi.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | **한국어** | [中文](README.zh.md) | [العربية](README.ar.md)
 
@@ -8,7 +8,7 @@
 [![Windows](https://img.shields.io/badge/Windows-7%2B-0078D4?style=flat&logo=windows)](#)
 [![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5D2D8C?style=flat&logo=powershell)](#)
 
-✨ **올인원 Windows 툴킷** – 세련된 터미널 기반 대시보드를 통해 PC를 정리, 최적화 및 유지 관리하는 간단하고 빠르며 안전한 도구입니다.
+✨ **올인원 Windows 툴킷 (v4.0.0 New Year 2027 Edition)** – 세련된 터미널 기반 대시보드를 통해 PC를 정리, 최적화 및 유지 관리하는 간단하고 빠르며 안전한 도구입니다.
 
 ---
 

@@ -1,3 +1,29 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | **Basa Jawa** | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – Edisi Spesial Taun Anyar 2027 (v4.0.0)
+
+### ✨ Fitur Anyar
+- **Panggolek & Reresik File Duplikat (`[22]`)**: Deteksi akurat 2 tahap (ukuran byte + verifikasi **SHA-256**) kanthi opsi Recycle Bin, simpen file paling lawas/anyar, proteksi folder sistem, lan ekspor CSV.
+- **Panggolek File Gedhe (`[23]`)**: Nggoleki 20 file paling gedhe (≥50 MB nganti ≥1 GB) kanthi opsi pindah menyang Recycle Bin, buka ing Explorer, lan ekspor CSV.
+- **Cek Kesehatan Disk / S.M.A.R.T. (`[5]`)**: Nampilake model disk fisik, jinis media (SSD/HDD/NVMe), status kesehatan, suhu (°C), lan *wear* (%).
+- **Gawe System Restore Point (`[6]`)**: Gawe titik pemulihan Windows sak-klik kanthi penanganan wates 24 jam.
+- **Privacy & Telemetry Tweaks (`[11]`)**: Toggle *reversible* kanggo Telemetry, Advertising ID, lan saran Start Menu.
+- **Startup Manager (`[13]`)**: Atur ON/OFF entri startup Registry (`HKCU`/`HKLM`) lan folder Startup kanthi aman.
+- **Monitor Proses RAM/CPU (`[14]`)**: Nampilake 12 proses paling akeh nganggo RAM kanthi penutupan PID aman.
+- **Tes Ping & Latensi (`[27]`)**: Nguji latensi lan *packet loss* menyang Gateway, Cloudflare (`1.1.1.1`), Google (`8.8.8.8`), lan Quad9 (`9.9.9.9`).
+
+### 🎨 Pembaruan UI/UX Terminal Modern
+- **Menu 2 Kolom Simetris**: 6 kategori kanthi nomer urut `1`–`28` (14 kiwa + 14 tengen), sarta `[L]` lan `[29]` ing bar ndhuwur.
+- **Animasi Banner `ncexs` & Jam Real-Time**: Logo ASCII kanthi efek *shimmer* alus, tanggal/jam langsung, lan status sistem.
+
+### 🐛 Dandani & Modernisasi
+- **Pembersih Cache Browser**: Mendukung kabeh profil Chrome/Edge plus Brave, Vivaldi, Opera/GX, lan Firefox tanpa nyentuh cookies/login.
+- **Junk Cleaner & Menu Daya**: Tambah `Remove-PathItemsSafely`, Delivery Optimization, CrashDumps, shader cache, sarta **Power Saver** lan **Ultimate Performance**.
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 [English](../CHANGELOG.md) | [Bahasa Indonesia](CHANGELOG.id.md) | **Basa Jawa** | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)
