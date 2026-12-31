@@ -2,32 +2,36 @@
 
 if ($MyInvocation.InvocationName -ne '.') {
     if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
-        if ($MyInvocation.MyCommand.Path) {
+        $targetScript = if ($PSCommandPath) { $PSCommandPath } elseif ($MyInvocation.MyCommand.Path) { $MyInvocation.MyCommand.Path } else { Join-Path $PSScriptRoot "ncexs-Toolkit.ps1" }
+        if ($targetScript -and (Test-Path -Path $targetScript)) {
             Write-Host "Toolkit perlu dijalankan sebagai Administrator. Meminta akses..." -ForegroundColor Yellow
-            Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$($MyInvocation.MyCommand.Path)`"" -Verb RunAs
-            exit
+            try {
+                Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$targetScript`"" -Verb RunAs
+                exit
+            }
+            catch {
+                Write-Host "`n[!] Gagal meminta akses Administrator otomatis: $($_.Exception.Message)" -ForegroundColor Red
+            }
         }
-        else {
-            Write-Host "`n[!] AKSES DITOLAK: Anda belum membuka PowerShell sebagai Administrator." -ForegroundColor Red
-            Write-Host "Silakan klik kanan pada PowerShell dan pilih 'Run as Administrator', lalu jalankan ulang command-nya.`n" -ForegroundColor Yellow
-            Read-Host "Tekan Enter untuk keluar..."
-            exit
-        }
+        Write-Host "`n[!] AKSES DITOLAK: Anda belum membuka PowerShell sebagai Administrator." -ForegroundColor Red
+        Write-Host "Silakan klik kanan pada PowerShell dan pilih 'Run as Administrator', lalu jalankan ulang command-nya.`n" -ForegroundColor Yellow
+        Read-Host "Tekan Enter untuk keluar..."
+        exit
     }
 }
 
 
 Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force -ErrorAction SilentlyContinue
 
-$script:ToolkitVersion = "v3.5.1 Hotfix"
+$script:ToolkitVersion = "v4.0.0 New Year 2027 Edition"
 $script:Language = "EN"
 
 $script:Theme = @{
-    Border = 'DarkCyan'; Title = 'Cyan'; Section = 'Magenta'
+    Border = 'DarkCyan'; Title = 'Cyan'; Section = 'Yellow'
     MenuNumber = 'Cyan'; MenuText = 'White'; Special = 'Yellow'
     Highlight = 'Green'; Prompt = 'Cyan'; Success = 'Green'
-    Error = 'Red'; Warning = 'Yellow'; Info = 'Gray'
-    Exit = 'Red'; AsciiArt = 'Magenta'
+    Error = 'Red'; Warning = 'Yellow'; Info = 'DarkGray'
+    Exit = 'Red'; AsciiArt = 'Cyan'
 }
 
 $script:UI = @{
@@ -35,8 +39,10 @@ $script:UI = @{
     TopLeft = [char]0x256D; TopRight = [char]0x256E
     BottomLeft = [char]0x2570; BottomRight = [char]0x256F
     LeftT = [char]0x251C; RightT = [char]0x2524
+    TopT = [char]0x252C; BottomT = [char]0x2534; CrossT = [char]0x253C
     Check = [char]0x2714; Cross = [char]0x2718
     RArrow = [char]0x00BB; LArrow = [char]0x00AB
+    Bullet = [char]0x25B8; PromptSym = [char]0x276F
 }
 try { $Host.PrivateData.PromptForegroundColor = $script:Theme.Prompt } catch { Write-Debug $_.Exception.Message }
 
@@ -45,14 +51,19 @@ $script:Translations = @{
         "Menu_Title" = "ncexs Toolkit $($script:ToolkitVersion)"; "Menu_Option0" = "Compact OS (Save 2-5GB Space)"
         "Menu_Option1" = "System Information"; "Menu_Option2" = "System Health Checker"
         "Menu_Option3" = "One-Click Maintenance"; "Menu_Option4" = "Updates & Drivers Center"
-        "Menu_Option5" = "Memory Optimizer"; "Menu_Option6" = "Defrag & Optimize Drives"
-        "Menu_Option7" = "Power & Battery Utilities"; "Menu_Option8" = "Visual FX Booster"
-        "Menu_Option9" = "Smart Uninstaller"; "Menu_Option10" = "Remote Desktop (RDP) Manager"
-        "Menu_Option11" = "Enhanced Junk Cleaner"; "Menu_Option12" = "Clear App Caches"
-        "Menu_Option13" = "Clear Browser Caches"; "Menu_Option14" = "Empty Recycle Bin"
-        "Menu_Option15" = "Open Disk Cleanup"; "Menu_Option16" = "Clear Event Logs"
-        "Menu_Option17" = "Network Repair"; "Menu_Option18" = "DNS Changer"
-        "Menu_Option19" = "Wi-Fi Password Recovery"; "Menu_Option20" = "Exit Toolkit"
+        "Menu_Option5" = "Disk Health (S.M.A.R.T.)"; "Menu_Option6" = "Create System Restore Point"
+        "Menu_Option7" = "Memory Optimizer"; "Menu_Option8" = "Defrag & Optimize Drives"
+        "Menu_Option9" = "Power & Battery Utilities"; "Menu_Option10" = "Visual FX Booster"
+        "Menu_Option11" = "Privacy & Telemetry Tweaks"; "Menu_Option12" = "Smart Uninstaller"
+        "Menu_Option13" = "Startup Manager"; "Menu_Option14" = "Top RAM/CPU Process Monitor"
+        "Menu_Option15" = "Enhanced Junk Cleaner"; "Menu_Option16" = "Clear App Caches"
+        "Menu_Option17" = "Clear Browser Caches"; "Menu_Option18" = "Empty Recycle Bin"
+        "Menu_Option19" = "Open Disk Cleanup"; "Menu_Option20" = "Clear Event Logs"
+        "Menu_Option21" = "Compact OS (Save 2-5GB Space)"; "Menu_Option22" = "Duplicate File Finder"
+        "Menu_Option23" = "Large File Finder"; "Menu_Option24" = "Network Repair"
+        "Menu_Option25" = "DNS Changer"; "Menu_Option26" = "Wi-Fi Password Recovery"
+        "Menu_Option27" = "Ping & Latency Tester"; "Menu_Option28" = "Remote Desktop (RDP) Manager"
+        "Menu_Option29" = "Exit Toolkit"
         "Menu_OptionL" = "Change Language"
         "DNS_Menu_Text" = "`n [1] Cloudflare (Fastest)`n [2] Google DNS (Stable)`n [3] Quad9 (Privacy)`n [4] AdGuard DNS (Block Ads)`n [5] Reset to Default (DHCP)`n [6] Back"
         "DNS_NoAdapter" = "No active internet adapter found."
@@ -125,19 +136,85 @@ $script:Translations = @{
         "Health_SFC" = "Running System File Checker (SFC)..."
         "Health_DISM" = "Running Deployment Image Servicing (DISM)..."
         "Health_CHKDSK" = "Scanning Drive C: for Errors (CHKDSK)..."
+        "Uptime_Format" = "{0} Days, {1} Hours, {2} Minutes"
+        "Power_Opt1" = "High Performance"
+        "Power_Opt2" = "Balanced"
+        "Power_Opt3" = "Power Saver"
+        "Power_Opt4" = "Ultimate Performance (Unlock & Apply)"
+        "Power_Opt5" = "Back"
+        "Dup_Title" = "DUPLICATE FILE FINDER & CLEANER"
+        "Dup_Folder_Prompt" = "Select folder to scan:"
+        "Dup_Folder_1" = "Downloads"
+        "Dup_Folder_2" = "Documents"
+        "Dup_Folder_3" = "Pictures"
+        "Dup_Folder_4" = "Videos"
+        "Dup_Folder_5" = "Desktop"
+        "Dup_Folder_6" = "Custom Folder Path"
+        "Dup_Folder_7" = "Back to Main Menu"
+        "Dup_Custom_Prompt" = "Enter full folder path to scan"
+        "Dup_Path_Invalid" = "Folder path does not exist or is invalid."
+        "Dup_Recurse_Prompt" = "Include subfolders and continue scanning? (N to go back)"
+        "Dup_Size_Prompt" = "Minimum file size filter:"
+        "Dup_Size_1" = "All files (> 0 bytes)"
+        "Dup_Size_2" = "100 KB or larger"
+        "Dup_Size_3" = "1 MB or larger (Recommended)"
+        "Dup_Size_4" = "10 MB or larger"
+        "Dup_Scanning" = "Scanning files in {0}..."
+        "Dup_Hashing" = "Verifying {0} same-size candidates with SHA-256..."
+        "Dup_None" = "No duplicate files found! Your folder is clean."
+        "Dup_Summary" = "Found {0} duplicate group(s) ({1} extra file(s)) wasting {2}."
+        "Dup_Keep_Label" = "[KEEP]"
+        "Dup_Dup_Label" = "[DUP ]"
+        "Dup_Action_Prompt" = "What would you like to do?"
+        "Dup_Action_1" = "Move duplicates to Recycle Bin (Keep Oldest / Original)"
+        "Dup_Action_2" = "Move duplicates to Recycle Bin (Keep Newest)"
+        "Dup_Action_3" = "Permanently delete duplicates (Keep Oldest / Original)"
+        "Dup_Action_4" = "Export duplicate report (CSV) to Desktop"
+        "Dup_Action_5" = "Cancel / Back"
+        "Dup_Confirm_Recycle" = "Move {0} duplicate file(s) ({1}) to Recycle Bin?"
+        "Dup_Confirm_Perm" = "PERMANENTLY DELETE {0} duplicate file(s) ({1})? This cannot be undone!"
+        "Dup_Done" = "Done! Removed: {0} | Failed/Skipped: {1} | Reclaimed: {2}"
+        "Menu_Cat_System" = "SYSTEM & DIAGNOSTICS"
+        "Menu_Cat_Optimize" = "OPTIMIZATION & TUNING"
+        "Menu_Cat_Apps" = "APPS & PROCESSES"
+        "Menu_Cat_Cleanup" = "CLEANUP TOOLS"
+        "Menu_Cat_Storage" = "STORAGE & LOGS"
+        "Menu_Cat_Network" = "NETWORK & REMOTE"
+        "Menu_Footer_Compact" = "Compact OS (2-5GB)"
+        "Menu_Footer_Lang" = "Language"
+        "Menu_Footer_Exit" = "Exit"
+        "Dup_Exported" = "Duplicate report saved to: {0}"
+        "DiskHealth_Title" = "DISK HEALTH (S.M.A.R.T.)"
+        "DiskHealth_None" = "No physical disks detected."
+        "Restore_Title" = "SYSTEM RESTORE POINT"
+        "Restore_Confirm" = "Create a new System Restore Point now?"
+        "Restore_Creating" = "Creating System Restore Point..."
+        "Restore_Done" = "System Restore Point created successfully."
+        "Privacy_Title" = "PRIVACY & TELEMETRY TWEAKS"
+        "Startup_Title" = "STARTUP MANAGER"
+        "Startup_None" = "No startup items found."
+        "Process_Title" = "TOP RAM / CPU PROCESSES"
+        "Large_Title" = "LARGE FILE FINDER"
+        "Large_None" = "No files matching that size filter found."
+        "Ping_Title" = "PING & LATENCY TESTER"
     };
     "ID" = @{
         "Menu_Title" = "ncexs Toolkit $($script:ToolkitVersion)"; "Menu_Option0" = "Compact OS (Hemat 2-5GB Ruang)"
         "Menu_Option1" = "Informasi Sistem"; "Menu_Option2" = "Pemeriksa Kesehatan Sistem"
         "Menu_Option3" = "Pemeliharaan Satu Klik"; "Menu_Option4" = "Pusat Update & Driver"
-        "Menu_Option5" = "Optimasi Memori"; "Menu_Option6" = "Defragment & Optimasi Drive"
-        "Menu_Option7" = "Utilitas Daya & Baterai"; "Menu_Option8" = "Visual FX Booster"
-        "Menu_Option9" = "Smart Uninstaller"; "Menu_Option10" = "Remote Desktop (RDP) Manager"
-        "Menu_Option11" = "Pembersih Sampah (Enhanced)"; "Menu_Option12" = "Pembersih Cache Aplikasi"
-        "Menu_Option13" = "Bersihkan Cache Browser"; "Menu_Option14" = "Kosongkan Recycle Bin"
-        "Menu_Option15" = "Buka Disk Cleanup"; "Menu_Option16" = "Hapus Event Logs"
-        "Menu_Option17" = "Perbaikan Jaringan"; "Menu_Option18" = "Pengubah DNS"
-        "Menu_Option19" = "Wi-Fi Password Recovery"; "Menu_Option20" = "Keluar Aplikasi"
+        "Menu_Option5" = "Cek Kesehatan SSD/HDD (SMART)"; "Menu_Option6" = "Buat System Restore Point"
+        "Menu_Option7" = "Optimasi Memori"; "Menu_Option8" = "Defragment & Optimasi Drive"
+        "Menu_Option9" = "Utilitas Daya & Baterai"; "Menu_Option10" = "Visual FX Booster"
+        "Menu_Option11" = "Privacy & Telemetry Tweaks"; "Menu_Option12" = "Smart Uninstaller"
+        "Menu_Option13" = "Startup Manager"; "Menu_Option14" = "Monitor Proses RAM/CPU"
+        "Menu_Option15" = "Pembersih Sampah (Enhanced)"; "Menu_Option16" = "Pembersih Cache Aplikasi"
+        "Menu_Option17" = "Bersihkan Cache Browser"; "Menu_Option18" = "Kosongkan Recycle Bin"
+        "Menu_Option19" = "Buka Disk Cleanup"; "Menu_Option20" = "Hapus Event Logs"
+        "Menu_Option21" = "Compact OS (Hemat 2-5GB Ruang)"; "Menu_Option22" = "Pencari File Duplikat"
+        "Menu_Option23" = "Pencari File Besar"; "Menu_Option24" = "Perbaikan Jaringan"
+        "Menu_Option25" = "Pengubah DNS"; "Menu_Option26" = "Wi-Fi Password Recovery"
+        "Menu_Option27" = "Tes Ping & Latensi"; "Menu_Option28" = "Remote Desktop (RDP) Manager"
+        "Menu_Option29" = "Keluar Aplikasi"
         "Menu_OptionL" = "Ubah Bahasa"
         "DNS_Menu_Text" = "`n [1] Cloudflare (Tercepat)`n [2] Google DNS (Stabil)`n [3] Quad9 (Privasi)`n [4] AdGuard DNS (Blokir Iklan)`n [5] Reset ke Default (DHCP)`n [6] Kembali"
         "DNS_NoAdapter" = "Tidak ada adapter internet aktif."
@@ -203,6 +280,67 @@ $script:Translations = @{
         "Health_SFC" = "Menjalankan System File Checker (SFC)..."
         "Health_DISM" = "Menjalankan Deployment Image Servicing (DISM)..."
         "Health_CHKDSK" = "Memindai Error pada Drive C: (CHKDSK)..."
+        "Uptime_Format" = "{0} Hari, {1} Jam, {2} Menit"
+        "Power_Opt1" = "High Performance (Performa Tinggi)"
+        "Power_Opt2" = "Balanced (Seimbang)"
+        "Power_Opt3" = "Power Saver (Hemat Daya)"
+        "Power_Opt4" = "Ultimate Performance (Buka & Aktifkan)"
+        "Power_Opt5" = "Kembali"
+        "Dup_Title" = "PENCARI & PEMBERSIH FILE DUPLIKAT"
+        "Dup_Folder_Prompt" = "Pilih folder yang ingin dipindai:"
+        "Dup_Folder_1" = "Downloads"
+        "Dup_Folder_2" = "Documents"
+        "Dup_Folder_3" = "Pictures"
+        "Dup_Folder_4" = "Videos"
+        "Dup_Folder_5" = "Desktop"
+        "Dup_Folder_6" = "Path Folder Kustom"
+        "Dup_Folder_7" = "Kembali ke Menu Utama"
+        "Dup_Custom_Prompt" = "Masukkan path lengkap folder"
+        "Dup_Path_Invalid" = "Path folder tidak ditemukan atau tidak valid."
+        "Dup_Recurse_Prompt" = "Sertakan subfolder dan lanjut memindai? (T untuk kembali)"
+        "Dup_Size_Prompt" = "Filter ukuran file minimum:"
+        "Dup_Size_1" = "Semua file (> 0 byte)"
+        "Dup_Size_2" = "100 KB atau lebih"
+        "Dup_Size_3" = "1 MB atau lebih (Disarankan)"
+        "Dup_Size_4" = "10 MB atau lebih"
+        "Dup_Scanning" = "Memindai file di {0}..."
+        "Dup_Hashing" = "Memverifikasi {0} kandidat berukuran sama dengan SHA-256..."
+        "Dup_None" = "Tidak ada file duplikat ditemukan! Folder sudah bersih."
+        "Dup_Summary" = "Ditemukan {0} grup duplikat ({1} file berlebih) yang memakan {2}."
+        "Dup_Keep_Label" = "[SIMPAN]"
+        "Dup_Dup_Label" = "[DUPLIK]"
+        "Dup_Action_Prompt" = "Pilih tindakan:"
+        "Dup_Action_1" = "Pindahkan duplikat ke Recycle Bin (Simpan Terlama / Asli)"
+        "Dup_Action_2" = "Pindahkan duplikat ke Recycle Bin (Simpan Terbaru)"
+        "Dup_Action_3" = "Hapus permanen duplikat (Simpan Terlama / Asli)"
+        "Dup_Action_4" = "Ekspor laporan duplikat (CSV) ke Desktop"
+        "Dup_Action_5" = "Batal / Kembali"
+        "Dup_Confirm_Recycle" = "Pindahkan {0} file duplikat ({1}) ke Recycle Bin?"
+        "Dup_Confirm_Perm" = "HAPUS PERMANEN {0} file duplikat ({1})? Tindakan ini tidak bisa dibatalkan!"
+        "Dup_Done" = "Selesai! Dihapus: {0} | Gagal/Dilewati: {1} | Ruang Lega: {2}"
+        "Menu_Cat_System" = "SISTEM & DIAGNOSTIK"
+        "Menu_Cat_Optimize" = "OPTIMASI & PERFORMA"
+        "Menu_Cat_Apps" = "APLIKASI & PROSES"
+        "Menu_Cat_Cleanup" = "PEMBERSIHAN"
+        "Menu_Cat_Storage" = "PENYIMPANAN & LOG"
+        "Menu_Cat_Network" = "JARINGAN & REMOTE"
+        "Menu_Footer_Compact" = "Compact OS (2-5GB)"
+        "Menu_Footer_Lang" = "Bahasa"
+        "Menu_Footer_Exit" = "Keluar"
+        "Dup_Exported" = "Laporan duplikat disimpan ke: {0}"
+        "DiskHealth_Title" = "KESEHATAN SSD/HDD (S.M.A.R.T.)"
+        "DiskHealth_None" = "Tidak ada disk fisik yang terdeteksi."
+        "Restore_Title" = "SYSTEM RESTORE POINT"
+        "Restore_Confirm" = "Buat System Restore Point baru sekarang?"
+        "Restore_Creating" = "Membuat System Restore Point..."
+        "Restore_Done" = "System Restore Point berhasil dibuat."
+        "Privacy_Title" = "PRIVACY & TELEMETRY TWEAKS"
+        "Startup_Title" = "STARTUP MANAGER"
+        "Startup_None" = "Tidak ada aplikasi startup ditemukan."
+        "Process_Title" = "MONITOR PROSES RAM / CPU"
+        "Large_Title" = "PENCARI FILE BESAR"
+        "Large_None" = "Tidak ada file yang memenuhi filter ukuran tersebut."
+        "Ping_Title" = "TES PING & LATENSI"
     }
 }
 
@@ -217,7 +355,23 @@ function Get-Translation {
     return $key
 }
 function Write-Centered { param([string]$text, [string]$color = $script:Theme.Title, [int]$width = 80) $padLeft = [math]::Max(0, [math]::Floor(($width - $text.Length) / 2)); Write-Host (" " * $padLeft + $text) -ForegroundColor $color }
-function Write-BoxHeader { param([string]$title) $w = 86; $l = [string]$script:UI.HLine * ($w - 4); Write-Host (" {0}{1}{2}" -f $script:UI.TopLeft, $l, $script:UI.TopRight) -ForegroundColor $script:Theme.Border; $cleanTitle = " $title "; $padLeft = [math]::Max(0, [math]::Floor((($w - 4) - $cleanTitle.Length) / 2)); $padRight = [math]::Max(0, (($w - 4) - $cleanTitle.Length - $padLeft)); Write-Host " $($script:UI.VLine)" -NoNewline -ForegroundColor $script:Theme.Border; Write-Host (" " * $padLeft) -NoNewline; Write-Host $cleanTitle -NoNewline -ForegroundColor $script:Theme.Title; Write-Host (" " * $padRight) -NoNewline; Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border; Write-Host (" {0}{1}{2}" -f $script:UI.BottomLeft, $l, $script:UI.BottomRight) -ForegroundColor $script:Theme.Border }
+function Write-BoxHeader {
+    param([string]$title)
+    $inner = 82
+    $line = [string]$script:UI.HLine * $inner
+    $brand = " ncexs  $($script:UI.VLine)  "
+    $clockTag = "$(Get-Date -Format 'dd MMM yyyy HH:mm:ss') "
+    $maxTitle = $inner - $brand.Length - $clockTag.Length
+    $cleanTitle = Format-MenuCell $title $maxTitle
+    Write-Host (" {0}{1}{2}" -f $script:UI.TopLeft, $line, $script:UI.TopRight) -ForegroundColor $script:Theme.Border
+    Write-Host " $($script:UI.VLine)" -NoNewline -ForegroundColor $script:Theme.Border
+    Write-Host " ncexs" -NoNewline -ForegroundColor $script:Theme.Special
+    Write-Host "  $($script:UI.VLine)  " -NoNewline -ForegroundColor $script:Theme.Border
+    Write-Host $cleanTitle -NoNewline -ForegroundColor $script:Theme.Title
+    Write-Host $clockTag -NoNewline -ForegroundColor $script:Theme.Info
+    Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border
+    Write-Host (" {0}{1}{2}" -f $script:UI.BottomLeft, $line, $script:UI.BottomRight) -ForegroundColor $script:Theme.Border
+}
 function Write-Title { param([string]$message) Write-BoxHeader $message }
 function Write-CustomError { param([string]$message) Write-Host " [$($script:UI.Cross)] $message" -ForegroundColor $script:Theme.Error }
 function Write-Success { param([string]$message) Write-Host " [$($script:UI.Check)] $message" -ForegroundColor $script:Theme.Success }
@@ -243,8 +397,9 @@ function Show-Intro {
     Write-Centered '| $$ \$$$$| $$__/  \| $$_____ | $$  | $$|  \__| $$' $script:Theme.AsciiArt $w
     Write-Centered '| $$  \$$$ \$$    $$| $$     \| $$  | $$ \$$    $$' $script:Theme.AsciiArt $w
     Write-Centered ' \$$   \$$  \$$$$$$  \$$$$$$$$ \$$   \$$  \$$$$$$ ' $script:Theme.AsciiArt $w
-    Write-Host "" ; Write-Centered "S T A B L E    B U I L D" "Cyan" $w; Write-Host ""
-    $modules = @("Kernel", "UI", "Network", "Disk", "Security", "Social")
+    Write-Host "" ; Write-Centered "HAPPY NEW YEAR 2027  -  v4.0.0 SPECIAL EDITION" "Yellow" $w
+    Write-Centered "Fresh PC. Zero Clutter. Ready for 2027." "Cyan" $w; Write-Host ""
+    $modules = @("Kernel", "UI", "Network", "Disk", "Deduplicator", "Security", "Social")
     foreach ($m in $modules) { Write-Host " [INIT] Loading module: $m..." -ForegroundColor DarkGray; Start-Sleep -Milliseconds 50 }
 }
 
@@ -289,7 +444,7 @@ function Show-SystemInfo {
             $bios = Get-CimInstance Win32_BIOS
             
             $uptime = (Get-Date) - $os.LastBootUpTime
-            $uptimeStr = "$($uptime.Days) Hari, $($uptime.Hours) Jam, $($uptime.Minutes) Menit"
+            $uptimeStr = (Get-Translation 'Uptime_Format') -f $uptime.Days, $uptime.Hours, $uptime.Minutes
             
             Write-Host "`n [ System Details ]" -ForegroundColor $script:Theme.Section
             Write-Host "   Hostname     : $env:COMPUTERNAME"
@@ -443,43 +598,70 @@ function Show-SystemInfo {
     } while ($true)
 }
 
+function Remove-PathItemsSafely {
+    param([string[]]$Targets)
+    $freed = 0
+    foreach ($p in $Targets) {
+        $resolved = @()
+        try {
+            $resolved = Resolve-Path -Path $p -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Path
+        }
+        catch { Write-Debug $_.Exception.Message }
+        if (-not $resolved -and (Test-Path -Path $p)) {
+            $resolved = , $p
+        }
+        foreach ($rp in $resolved) {
+            if (Test-Path -Path $rp) {
+                $items = Get-ChildItem -Path $rp -Recurse -Force -ErrorAction SilentlyContinue
+                if ($items) {
+                    foreach ($item in $items) {
+                        if (-not $item.PSIsContainer) {
+                            try {
+                                $len = $item.Length
+                                $item | Remove-Item -Force -ErrorAction Stop
+                                $freed += $len
+                            }
+                            catch {}
+                        }
+                    }
+                    foreach ($item in $items) {
+                        if ($item.PSIsContainer) {
+                            try {
+                                $item | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+                            }
+                            catch {}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return $freed
+}
+
 function Clear-JunkFile {
     Write-Title (Get-Translation 'Clean_Title')
     if (-not (Request-Confirm (Get-Translation 'Clean_Confirm'))) { return }
     $cDriveBefore = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
     $freeBeforeMB = [math]::Round($cDriveBefore.FreeSpace / 1MB, 2)
-    $totalFreed = 0
     $targets = @(
-        "$env:TEMP\*", 
-        "$env:SystemRoot\Temp\*", 
+        "$env:TEMP\*",
+        "$env:SystemRoot\Temp\*",
         "$env:SystemRoot\Prefetch\*",
         "$env:SystemRoot\SoftwareDistribution\Download\*",
+        "$env:SystemRoot\SoftwareDistribution\DeliveryOptimization\Cache\*",
         "$env:LOCALAPPDATA\CrashDumps\*",
         "$env:ProgramData\Microsoft\Windows\WER\ReportArchive\*",
-        "$env:SystemRoot\Logs\CBS\*.log"
+        "$env:ProgramData\Microsoft\Windows\WER\ReportQueue\*",
+        "$env:SystemRoot\Logs\CBS\*.log",
+        "$env:LOCALAPPDATA\D3DSCache\*",
+        "$env:LOCALAPPDATA\NVIDIA\DXCache\*",
+        "$env:LOCALAPPDATA\NVIDIA\GLCache\*",
+        "$env:LOCALAPPDATA\AMD\DxCache\*",
+        "$env:LOCALAPPDATA\AMD\GLCache\*",
+        "$env:LOCALAPPDATA\Intel\ShaderCache\*"
     )
-    foreach ($p in $targets) {
-        $items = Get-ChildItem -Path $p -Recurse -Force -ErrorAction SilentlyContinue
-        if ($items) {
-            foreach ($item in $items) {
-                if (-not $item.PSIsContainer) {
-                    try {
-                        $item | Remove-Item -Force -ErrorAction Stop
-                        $totalFreed += $item.Length
-                    }
-                    catch {}
-                }
-            }
-            foreach ($item in $items) {
-                if ($item.PSIsContainer) {
-                    try {
-                        $item | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-                    }
-                    catch {}
-                }
-            }
-        }
-    }
+    $totalFreed = Remove-PathItemsSafely -Targets $targets
     $cDriveAfter = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
     $freeAfterMB = [math]::Round($cDriveAfter.FreeSpace / 1MB, 2)
     Write-Host "`n $(Get-Translation 'Drive_Space')" -ForegroundColor Cyan
@@ -506,12 +688,17 @@ function Open-DiskCleanup { if (Request-Confirm (Get-Translation 'Disk_Confirm')
 
 function Show-AdvancedUninstaller {
     Write-Title (Get-Translation 'Uninstall_Title'); Write-Info (Get-Translation 'Uninstall_Search')
-    $paths = @('HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*')
+    $paths = @(
+        'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    )
     $programs = foreach ($p in $paths) { Get-ItemProperty -Path $p -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -and $_.UninstallString } }
+    $programs = @($programs | Sort-Object DisplayName -Unique)
     $search = Read-Host " $(Get-Translation 'Uninstall_Prompt')"
     if ($search) {
-        $found = $programs | Where-Object { $_.DisplayName -like "*$search*" }
-        if ($found) { 
+        $found = @($programs | Where-Object { $_.DisplayName -like "*$search*" })
+        if ($found.Count -gt 0) {
             $count = 1
             foreach ($item in $found) { Write-Host " [$count] $($item.DisplayName)"; $count++ }
             $sel = Read-Host " $(Get-Translation 'SelectOption')"
@@ -549,9 +736,28 @@ function Show-PowerMenu {
     do {
         Clear-Host
         Write-Title (Get-Translation 'SubMenu_Power')
-        Write-Host "`n [1] High Performance`n [2] Balanced`n [3] Back"
-        $c = Read-Host " $(Get-Translation 'SelectOption')"; if ($c -eq "1") { powercfg /setactive SCHEME_MIN; Write-Success "Set to High" } elseif ($c -eq "2") { powercfg /setactive SCHEME_BALANCED; Write-Success "Set to Balanced" } elseif ($c -eq "3") { return } else { Write-CustomWarning (Get-Translation 'Invalid_Option') }
-        Read-Host " $(Get-Translation 'PressAnyKey')"
+        Write-Host "`n [1] $(Get-Translation 'Power_Opt1')"
+        Write-Host " [2] $(Get-Translation 'Power_Opt2')"
+        Write-Host " [3] $(Get-Translation 'Power_Opt3')"
+        Write-Host " [4] $(Get-Translation 'Power_Opt4')"
+        Write-Host " [5] $(Get-Translation 'Power_Opt5')`n"
+        $c = Read-Host " $(Get-Translation 'SelectOption')"
+        if ($c -eq "1") { powercfg /setactive SCHEME_MIN; Write-Success "Power Plan: High Performance" }
+        elseif ($c -eq "2") { powercfg /setactive SCHEME_BALANCED; Write-Success "Power Plan: Balanced" }
+        elseif ($c -eq "3") { powercfg /setactive SCHEME_MAX; Write-Success "Power Plan: Power Saver" }
+        elseif ($c -eq "4") {
+            $ultOut = powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2>&1 | Out-String
+            if ($ultOut -match '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})') {
+                powercfg /setactive $matches[1]
+                Write-Success "Power Plan: Ultimate Performance"
+            }
+            else {
+                Write-CustomWarning "Ultimate Performance is not supported on this device."
+            }
+        }
+        elseif ($c -eq "5") { return }
+        else { Write-CustomWarning (Get-Translation 'Invalid_Option') }
+        Read-Host "`n $(Get-Translation 'PressAnyKey')"
     } while ($true)
 }
 
@@ -608,13 +814,13 @@ function Show-UpdateDriverMenu {
 
 function Show-DNSMenu { 
     Write-Host ""
-    Write-Title (Get-Translation 'Menu_Option18')
+    Write-Title (Get-Translation 'Menu_Option25')
     Write-Host (Get-Translation 'DNS_Menu_Text')
     $c = Read-Host " $(Get-Translation 'SelectOption')"
     
     if ($c -eq "6") { return }
     
-    $adapters = Get-NetAdapter | Where-Object { $_.Status -eq "Up" -and $_.Virtual -eq $false }
+    $adapters = @(Get-NetAdapter | Where-Object { $_.Status -eq "Up" -and $_.Virtual -eq $false })
     if ($adapters.Count -eq 0 -and $c -match "^[1-5]$") { Write-CustomError (Get-Translation 'DNS_NoAdapter') }
     elseif ($c -eq "1") { foreach ($adapter in $adapters) { Set-DnsClientServerAddress -InterfaceIndex $adapter.ifIndex -ServerAddresses ("1.1.1.1", "1.0.0.1") }; Write-Success "DNS: Cloudflare (1.1.1.1)" }
     elseif ($c -eq "2") { foreach ($adapter in $adapters) { Set-DnsClientServerAddress -InterfaceIndex $adapter.ifIndex -ServerAddresses ("8.8.8.8", "8.8.4.4") }; Write-Success "DNS: Google (8.8.8.8)" }
@@ -629,7 +835,7 @@ function Invoke-WifiGrabber {
     netsh wlan show profiles | Select-String "All User Profile|Profil Pengguna Semua" | ForEach-Object {
         $n = ($_.ToString() -split ':', 2)[1].Trim(); $r = netsh wlan show profile name="$n" key=clear;
         $p = $r | Select-String "Key Content|Konten Kunci"; if ($p) { Write-Host " SSID: $n -> Pass: $(($p.ToString() -split ':', 2)[1].Trim())" -ForegroundColor Yellow }
-    }; Read-Host "`n Press any key"
+    }; Read-Host "`n $(Get-Translation 'PressAnyKey')"
 }
 
 function Invoke-VisualPerf { if (-not (Request-Confirm (Get-Translation 'Visual_Confirm'))) { return }; Set-ItemProperty -Path "HKCU:\Control Panel\Desktop" -Name "MenuShowDelay" -Value 0; Write-Success (Get-Translation 'Visual_Success'); Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue }
@@ -669,7 +875,7 @@ function Invoke-OptimizeApps {
 }
 
 function Clear-EventLogs {
-    Write-Title (Get-Translation 'Menu_Option16')
+    Write-Title (Get-Translation 'Menu_Option20')
     if (-not (Request-Confirm (Get-Translation 'Event_Confirm'))) { return }
     Write-Host " Clearing Event Logs (Wait a few seconds)..." -ForegroundColor Cyan
     $logPath = "$env:SystemRoot\System32\Winevt\Logs\*"
@@ -812,17 +1018,21 @@ function Export-PCAuditReport {
 
         $uninstallPaths = @(
             'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
-            'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+            'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
         )
-        $installedApps = foreach ($p in $uninstallPaths) { 
-            Get-ItemProperty -Path $p -ErrorAction SilentlyContinue | 
-            Where-Object { $_.DisplayName } | 
+        $installedApps = foreach ($p in $uninstallPaths) {
+            Get-ItemProperty -Path $p -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName } |
             Select-Object DisplayName, DisplayVersion, InstallDate
         }
-        $installedApps = $installedApps | Sort-Object DisplayName
+        $installedApps = @($installedApps | Sort-Object DisplayName -Unique)
         $appRows = ""
         foreach ($app in $installedApps) {
-            $appRows += "<tr><td>$($app.DisplayName)</td><td>$($app.DisplayVersion)</td><td>$($app.InstallDate)</td></tr>"
+            $encName = [System.Net.WebUtility]::HtmlEncode([string]$app.DisplayName)
+            $encVer = [System.Net.WebUtility]::HtmlEncode([string]$app.DisplayVersion)
+            $encDate = [System.Net.WebUtility]::HtmlEncode([string]$app.InstallDate)
+            $appRows += "<tr><td>$encName</td><td>$encVer</td><td>$encDate</td></tr>"
         }
 
         $wmiLicense = Get-CimInstance SoftwareLicensingProduct -Filter "PartialProductKey IS NOT NULL" | Select-Object -First 1
@@ -1179,7 +1389,7 @@ function Export-PCAuditReport {
         </div>
 
         <div class="footer">
-            Report created automatically via ncexs Toolkit &copy; 2026. All rights reserved.
+            Report created automatically via ncexs Toolkit $($script:ToolkitVersion) &copy; $(Get-Date -Format 'yyyy'). All rights reserved.
         </div>
     </div>
 </body>
@@ -1359,11 +1569,15 @@ function Clear-BrowserCache {
     
     $freed = 0
     $targets = @(
-        @{ N = "Google Chrome"; P = "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Cache" },
-        @{ N = "Google Chrome Code"; P = "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Code Cache\js" },
-        @{ N = "Microsoft Edge"; P = "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Cache" },
-        @{ N = "Microsoft Edge Code"; P = "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Code Cache\js" },
-        @{ N = "Mozilla Firefox"; P = "$env:USERPROFILE\AppData\Local\Mozilla\Firefox\Profiles\*\cache2" }
+        @{ N = "Google Chrome"; P = "$env:LOCALAPPDATA\Google\Chrome\User Data\*\Cache" },
+        @{ N = "Google Chrome Code"; P = "$env:LOCALAPPDATA\Google\Chrome\User Data\*\Code Cache\js" },
+        @{ N = "Microsoft Edge"; P = "$env:LOCALAPPDATA\Microsoft\Edge\User Data\*\Cache" },
+        @{ N = "Microsoft Edge Code"; P = "$env:LOCALAPPDATA\Microsoft\Edge\User Data\*\Code Cache\js" },
+        @{ N = "Brave Browser"; P = "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data\*\Cache" },
+        @{ N = "Brave Code"; P = "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data\*\Code Cache\js" },
+        @{ N = "Vivaldi"; P = "$env:LOCALAPPDATA\Vivaldi\User Data\*\Cache" },
+        @{ N = "Opera / GX"; P = "$env:LOCALAPPDATA\Opera Software\*\Cache" },
+        @{ N = "Mozilla Firefox"; P = "$env:LOCALAPPDATA\Mozilla\Firefox\Profiles\*\cache2" }
     )
     
     foreach ($t in $targets) {
@@ -1407,57 +1621,983 @@ function Clear-BrowserCache {
 }
 
 
-function Show-MainMenu {
-    Write-Host "`n"
-    $w = 86; $line = [string]$script:UI.HLine * ($w - 4)
-    Write-Centered ' __    __   ______   ________  __    __   ______  ' $script:Theme.AsciiArt $w
-    Write-Centered '|  \  |  \ /      \ |        \|  \  /  \ /      \ ' $script:Theme.AsciiArt $w
-    Write-Centered '| $$\ | $$|  $$$$$$\| $$$$$$$$ \$$\/  $$|  $$$$$$\' $script:Theme.AsciiArt $w
-    Write-Centered '| $$$\| $$| $$   \$$| $$__      >$$  $$ | $$___\$$' $script:Theme.AsciiArt $w
-    Write-Centered '| $$$$\ $$| $$      | $$  \    /  $$$$\  \$$    \ ' $script:Theme.AsciiArt $w
-    Write-Centered '| $$\$$ $$| $$   __ | $$$$$   |  $$ \$$\ _\$$$$$$\' $script:Theme.AsciiArt $w
-    Write-Centered '| $$ \$$$$| $$__/  \| $$_____ | $$  | $$|  \__| $$' $script:Theme.AsciiArt $w
-    Write-Centered '| $$  \$$$ \$$    $$| $$     \| $$  | $$ \$$    $$' $script:Theme.AsciiArt $w
-    Write-Centered ' \$$   \$$  \$$$$$$  \$$$$$$$$ \$$   \$$  \$$$$$$ ' $script:Theme.AsciiArt $w
-    Write-Host ""
-    Write-Host (" {0}{1}{2}" -f $script:UI.TopLeft, $line, $script:UI.TopRight) -ForegroundColor $script:Theme.Border
-    $title = " $($script:UI.RArrow) $(Get-Translation 'Menu_Title') $($script:UI.LArrow) "
-    $padLeft = [math]::Max(0, [math]::Floor((($w - 4) - $title.Length) / 2))
-    $padRight = [math]::Max(0, (($w - 4) - $title.Length - $padLeft))
-    Write-Host " $($script:UI.VLine)" -NoNewline -ForegroundColor $script:Theme.Border
-    Write-Host (" " * $padLeft) -NoNewline
-    Write-Host $title -NoNewline -ForegroundColor $script:Theme.Title
-    Write-Host (" " * $padRight) -NoNewline
-    Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border
-    Write-Host (" {0}{1}{2}" -f $script:UI.LeftT, $line, $script:UI.RightT) -ForegroundColor $script:Theme.Border
-    Write-Host " $($script:UI.VLine) " -NoNewline -ForegroundColor $script:Theme.Border
-    Write-Host "[0] " -NoNewline -ForegroundColor $script:Theme.Highlight
-    Write-Host ("{0,-34}" -f (Get-Translation 'Menu_Option0')) -NoNewline -ForegroundColor $script:Theme.Highlight
-    Write-Host " $($script:UI.VLine) " -NoNewline -ForegroundColor $script:Theme.Border
-    Write-Host "[L] " -NoNewline -ForegroundColor $script:Theme.Special
-    Write-Host ("{0,-35}" -f (Get-Translation 'Menu_OptionL')) -NoNewline -ForegroundColor $script:Theme.Special
-    Write-Host " $($script:UI.VLine)" -ForegroundColor $script:Theme.Border
-    Write-Host (" {0}{1}{2}" -f $script:UI.LeftT, $line, $script:UI.RightT) -ForegroundColor $script:Theme.Border
-    for ($i = 1; $i -le 10; $i++) {
-        $l_idx = $i; $r_idx = $i + 10
-        $l_t = Get-Translation "Menu_Option$l_idx"
-        Write-Host " $($script:UI.VLine) " -NoNewline -ForegroundColor $script:Theme.Border
-        Write-Host ("[{0,-2}]" -f $l_idx) -NoNewline -ForegroundColor $script:Theme.MenuNumber
-        Write-Host (" {0,-34}" -f $l_t) -NoNewline -ForegroundColor $script:Theme.MenuText
-        Write-Host "$($script:UI.VLine) " -NoNewline -ForegroundColor $script:Theme.Border
-        if ($r_idx -le 20) {
-            $r_t = Get-Translation "Menu_Option$r_idx"
-            $rc = if ($r_idx -eq 20) { $script:Theme.Exit } else { $script:Theme.MenuNumber }
-            $rtc = if ($r_idx -eq 20) { $script:Theme.Exit } else { $script:Theme.MenuText }
-            Write-Host ("[{0,-2}]" -f $r_idx) -NoNewline -ForegroundColor $rc
-            Write-Host (" {0,-35}" -f $r_t) -NoNewline -ForegroundColor $rtc
+function Format-ByteSize {
+    param([int64]$Bytes)
+    $inv = [System.Globalization.CultureInfo]::InvariantCulture
+    if ($Bytes -ge 1GB) { return [string]::Format($inv, "{0:N2} GB", ($Bytes / 1GB)) }
+    if ($Bytes -ge 1MB) { return [string]::Format($inv, "{0:N2} MB", ($Bytes / 1MB)) }
+    if ($Bytes -ge 1KB) { return [string]::Format($inv, "{0:N2} KB", ($Bytes / 1KB)) }
+    return "$Bytes B"
+}
+
+function Find-DuplicateFiles {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [int64]$MinSizeBytes = 1048576,
+        [switch]$Recurse,
+        [switch]$ExcludeSystemDirs = $true
+    )
+
+    if (-not (Test-Path -Path $Path -PathType Container)) {
+        return @()
+    }
+
+    $normalizedRoot = (Resolve-Path -Path $Path).Path.TrimEnd('\')
+    $protectedPrefixes = @(
+        $env:SystemRoot,
+        $env:ProgramFiles,
+        ${env:ProgramFiles(x86)}
+    ) | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\') + '\' }
+
+    $gciParams = @{
+        Path        = $normalizedRoot
+        File        = $true
+        ErrorAction = 'SilentlyContinue'
+    }
+    if ($Recurse) { $gciParams['Recurse'] = $true }
+
+    $allFiles = @(Get-ChildItem @gciParams | Where-Object {
+        if ($_.Length -le 0 -or $_.Length -lt $MinSizeBytes) { return $false }
+        if ($ExcludeSystemDirs) {
+            foreach ($prefix in $protectedPrefixes) {
+                if ($_.FullName.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+                    return $false
+                }
+            }
+        }
+        return $true
+    })
+
+    if ($allFiles.Count -lt 2) { return @() }
+
+    $sizeGroups = @($allFiles | Group-Object -Property Length | Where-Object { $_.Count -gt 1 })
+    if ($sizeGroups.Count -eq 0) { return @() }
+
+    $candidates = @($sizeGroups | ForEach-Object { $_.Group })
+    Write-Info ((Get-Translation 'Dup_Hashing') -f $candidates.Count)
+
+    $hashed = @()
+    foreach ($file in $candidates) {
+        try {
+            $h = Get-FileHash -Path $file.FullName -Algorithm SHA256 -ErrorAction Stop
+            if ($h -and $h.Hash) {
+                $hashed += [PSCustomObject]@{
+                    Hash          = $h.Hash
+                    SizeBytes     = [int64]$file.Length
+                    FullName      = $file.FullName
+                    LastWriteTime = $file.LastWriteTime
+                    CreationTime  = $file.CreationTime
+                }
+            }
+        }
+        catch { Write-Debug "Hash skipped for $($file.FullName): $($_.Exception.Message)" }
+    }
+
+    $dupGroups = @($hashed | Group-Object -Property Hash | Where-Object { $_.Count -gt 1 } | ForEach-Object {
+        $items = @($_.Group | Sort-Object LastWriteTime)
+        [PSCustomObject]@{
+            Hash        = $_.Name
+            SizeBytes   = [int64]$items[0].SizeBytes
+            WastedBytes = [int64]($items[0].SizeBytes * ($items.Count - 1))
+            Files       = $items
+        }
+    } | Sort-Object WastedBytes -Descending)
+
+    return $dupGroups
+}
+
+function Remove-DuplicateFiles {
+    param(
+        [Parameter(Mandatory = $true)][array]$Groups,
+        [ValidateSet('Oldest', 'Newest')][string]$KeepStrategy = 'Oldest',
+        [ValidateSet('RecycleBin', 'Permanent')][string]$Mode = 'RecycleBin'
+    )
+
+    $deleted = 0
+    $failed = 0
+    $freedBytes = [int64]0
+
+    if ($Mode -eq 'RecycleBin') {
+        try {
+            Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction SilentlyContinue
+        }
+        catch { Write-Debug $_.Exception.Message }
+    }
+
+    foreach ($group in $Groups) {
+        $ordered = if ($KeepStrategy -eq 'Newest') {
+            @($group.Files | Sort-Object LastWriteTime -Descending)
         }
         else {
-            Write-Host (" " * 40) -NoNewline
+            @($group.Files | Sort-Object LastWriteTime)
         }
-        Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border
+
+        if ($ordered.Count -lt 2) { continue }
+        # Never delete index 0 (always keep at least 1 copy per group)
+        for ($i = 1; $i -lt $ordered.Count; $i++) {
+            $target = $ordered[$i]
+            try {
+                if ($Mode -eq 'RecycleBin') {
+                    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile(
+                        $target.FullName,
+                        [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+                        [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin
+                    )
+                }
+                else {
+                    Remove-Item -LiteralPath $target.FullName -Force -ErrorAction Stop
+                }
+                $deleted++
+                $freedBytes += [int64]$target.SizeBytes
+            }
+            catch {
+                $failed++
+                Write-Debug "Failed to remove $($target.FullName): $($_.Exception.Message)"
+            }
+        }
     }
-    Write-Host (" {0}{1}{2}" -f $script:UI.BottomLeft, $line, $script:UI.BottomRight) -ForegroundColor $script:Theme.Border
+
+    return [PSCustomObject]@{
+        DeletedCount = $deleted
+        FailedCount  = $failed
+        FreedBytes   = $freedBytes
+    }
+}
+
+function Show-DuplicateFinderMenu {
+    do {
+        Clear-Host
+        Write-Title (Get-Translation 'Dup_Title')
+        Write-Host "`n $(Get-Translation 'Dup_Folder_Prompt')" -ForegroundColor $script:Theme.Section
+        Write-Host " [1] $(Get-Translation 'Dup_Folder_1') ($env:USERPROFILE\Downloads)"
+        Write-Host " [2] $(Get-Translation 'Dup_Folder_2') ($env:USERPROFILE\Documents)"
+        Write-Host " [3] $(Get-Translation 'Dup_Folder_3') ($env:USERPROFILE\Pictures)"
+        Write-Host " [4] $(Get-Translation 'Dup_Folder_4') ($env:USERPROFILE\Videos)"
+        Write-Host " [5] $(Get-Translation 'Dup_Folder_5') ($env:USERPROFILE\Desktop)"
+        Write-Host " [6] $(Get-Translation 'Dup_Folder_6')"
+        Write-Host " [7] $(Get-Translation 'Dup_Folder_7')`n"
+
+        $folderChoice = Read-Host " $(Get-Translation 'SelectOption')"
+        $scanPath = switch ($folderChoice) {
+            "1" { Join-Path $env:USERPROFILE "Downloads" }
+            "2" { Join-Path $env:USERPROFILE "Documents" }
+            "3" { Join-Path $env:USERPROFILE "Pictures" }
+            "4" { Join-Path $env:USERPROFILE "Videos" }
+            "5" { Join-Path $env:USERPROFILE "Desktop" }
+            "6" { (Read-Host " $(Get-Translation 'Dup_Custom_Prompt')").Trim('"') }
+            "7" { return }
+            default { $null }
+        }
+
+        if (-not $scanPath) {
+            Write-CustomWarning (Get-Translation 'Invalid_Option')
+            Start-Sleep -Seconds 1
+            continue
+        }
+        if (-not (Test-Path -Path $scanPath -PathType Container)) {
+            Write-CustomError (Get-Translation 'Dup_Path_Invalid')
+            Read-Host "`n $(Get-Translation 'PressAnyKey')"
+            continue
+        }
+
+        $includeSub = Request-Confirm (Get-Translation 'Dup_Recurse_Prompt')
+        if (-not $includeSub) {
+            continue
+        }
+
+        Write-Host "`n $(Get-Translation 'Dup_Size_Prompt')" -ForegroundColor $script:Theme.Section
+        Write-Host " [1] $(Get-Translation 'Dup_Size_1')"
+        Write-Host " [2] $(Get-Translation 'Dup_Size_2')"
+        Write-Host " [3] $(Get-Translation 'Dup_Size_3')"
+        Write-Host " [4] $(Get-Translation 'Dup_Size_4')"
+        $sizeChoice = Read-Host " $(Get-Translation 'SelectOption')"
+        $minBytes = switch ($sizeChoice) {
+            "1" { 1 }
+            "2" { 102400 }
+            "4" { 10485760 }
+            default { 1048576 }
+        }
+
+        Write-Host ""
+        Write-Info ((Get-Translation 'Dup_Scanning') -f $scanPath)
+        $groups = @(Find-DuplicateFiles -Path $scanPath -MinSizeBytes $minBytes -Recurse:$includeSub)
+
+        if ($groups.Count -eq 0) {
+            Write-Success (Get-Translation 'Dup_None')
+            Read-Host "`n $(Get-Translation 'PressAnyKey')"
+            continue
+        }
+
+        $extraCount = 0
+        $wastedTotal = [int64]0
+        foreach ($g in $groups) {
+            $extraCount += ($g.Files.Count - 1)
+            $wastedTotal += [int64]$g.WastedBytes
+        }
+
+        Write-Host ""
+        Write-Success ((Get-Translation 'Dup_Summary') -f $groups.Count, $extraCount, (Format-ByteSize $wastedTotal))
+        Write-Host ""
+
+        $maxShow = [math]::Min(10, $groups.Count)
+        for ($idx = 0; $idx -lt $maxShow; $idx++) {
+            $g = $groups[$idx]
+            Write-Host ("  Group #{0} - {1} each (wasted: {2})" -f ($idx + 1), (Format-ByteSize $g.SizeBytes), (Format-ByteSize $g.WastedBytes)) -ForegroundColor $script:Theme.Special
+            for ($fIdx = 0; $fIdx -lt $g.Files.Count; $fIdx++) {
+                $f = $g.Files[$fIdx]
+                if ($fIdx -eq 0) {
+                    Write-Host ("    {0} {1} ({2})" -f (Get-Translation 'Dup_Keep_Label'), $f.FullName, $f.LastWriteTime.ToString("yyyy-MM-dd HH:mm")) -ForegroundColor $script:Theme.Success
+                }
+                else {
+                    Write-Host ("    {0} {1} ({2})" -f (Get-Translation 'Dup_Dup_Label'), $f.FullName, $f.LastWriteTime.ToString("yyyy-MM-dd HH:mm")) -ForegroundColor $script:Theme.Warning
+                }
+            }
+        }
+        if ($groups.Count -gt $maxShow) {
+            Write-Info "... and $($groups.Count - $maxShow) more group(s). Export CSV to view all."
+        }
+
+        Write-Host "`n $(Get-Translation 'Dup_Action_Prompt')" -ForegroundColor $script:Theme.Section
+        Write-Host " [1] $(Get-Translation 'Dup_Action_1')"
+        Write-Host " [2] $(Get-Translation 'Dup_Action_2')"
+        Write-Host " [3] $(Get-Translation 'Dup_Action_3')"
+        Write-Host " [4] $(Get-Translation 'Dup_Action_4')"
+        Write-Host " [5] $(Get-Translation 'Dup_Action_5')`n"
+
+        $act = Read-Host " $(Get-Translation 'SelectOption')"
+        if ($act -eq "1") {
+            if (Request-Confirm ((Get-Translation 'Dup_Confirm_Recycle') -f $extraCount, (Format-ByteSize $wastedTotal))) {
+                $res = Remove-DuplicateFiles -Groups $groups -KeepStrategy 'Oldest' -Mode 'RecycleBin'
+                Write-Success ((Get-Translation 'Dup_Done') -f $res.DeletedCount, $res.FailedCount, (Format-ByteSize $res.FreedBytes))
+            }
+        }
+        elseif ($act -eq "2") {
+            if (Request-Confirm ((Get-Translation 'Dup_Confirm_Recycle') -f $extraCount, (Format-ByteSize $wastedTotal))) {
+                $res = Remove-DuplicateFiles -Groups $groups -KeepStrategy 'Newest' -Mode 'RecycleBin'
+                Write-Success ((Get-Translation 'Dup_Done') -f $res.DeletedCount, $res.FailedCount, (Format-ByteSize $res.FreedBytes))
+            }
+        }
+        elseif ($act -eq "3") {
+            if (Request-Confirm ((Get-Translation 'Dup_Confirm_Perm') -f $extraCount, (Format-ByteSize $wastedTotal))) {
+                $res = Remove-DuplicateFiles -Groups $groups -KeepStrategy 'Oldest' -Mode 'Permanent'
+                Write-Success ((Get-Translation 'Dup_Done') -f $res.DeletedCount, $res.FailedCount, (Format-ByteSize $res.FreedBytes))
+            }
+        }
+        elseif ($act -eq "4") {
+            $csvPath = Join-Path $env:USERPROFILE ("Desktop\Duplicate_Report_{0}.csv" -f (Get-Date -Format "yyyyMMdd_HHmmss"))
+            $rows = foreach ($g in $groups) {
+                for ($fIdx = 0; $fIdx -lt $g.Files.Count; $fIdx++) {
+                    $f = $g.Files[$fIdx]
+                    [PSCustomObject]@{
+                        SHA256        = $g.Hash
+                        Action        = if ($fIdx -eq 0) { "KEEP" } else { "DUPLICATE" }
+                        SizeBytes     = $g.SizeBytes
+                        LastWriteTime = $f.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss")
+                        FullPath      = $f.FullName
+                    }
+                }
+            }
+            $rows | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8
+            Write-Success ((Get-Translation 'Dup_Exported') -f $csvPath)
+        }
+        Read-Host "`n $(Get-Translation 'PressAnyKey')"
+    } while ($true)
+}
+
+
+function Get-LiveSystemStatus {
+    param([switch]$UseCache)
+    if (-not $UseCache -or -not $script:CachedSysInfo) {
+        $hostName = $env:COMPUTERNAME
+        $ramText = "RAM: N/A"
+        $diskText = "C: N/A"
+        try {
+            $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+            if ($os -and $os.TotalVisibleMemorySize -gt 0) {
+                $freeGB = [math]::Round($os.FreePhysicalMemory / 1MB, 1)
+                $freePct = [math]::Round(($os.FreePhysicalMemory / $os.TotalVisibleMemorySize) * 100)
+                $ramText = "RAM ${freeGB}GB (${freePct}%)"
+            }
+        }
+        catch {}
+        try {
+            $cDrive = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" -ErrorAction SilentlyContinue
+            if ($cDrive -and $cDrive.FreeSpace -gt 0) {
+                $cFreeGB = [math]::Round($cDrive.FreeSpace / 1GB, 1)
+                $diskText = "C: ${cFreeGB}GB"
+            }
+        }
+        catch {}
+        $isAdmin = $false
+        try {
+            $isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")
+        }
+        catch {}
+        $roleBadge = if ($isAdmin) { "ADMIN" } else { "USER" }
+        $sep = " $($script:UI.VLine) "
+        $script:CachedSysInfo = "$hostName$sep$ramText$sep$diskText$sep$roleBadge"
+    }
+    $clock = Get-Date -Format "dd MMM yyyy HH:mm:ss"
+    $sep = " $($script:UI.VLine) "
+    return "$clock$sep$($script:CachedSysInfo)"
+}
+
+function Write-StatusBarLine {
+    param([string]$Text, [int]$Inner = 82)
+    $clipped = Format-MenuCell $Text ([math]::Min($Inner, $Text.Length))
+    $sPadL = [math]::Max(0, [math]::Floor(($Inner - $clipped.Length) / 2))
+    $sPadR = [math]::Max(0, $Inner - $clipped.Length - $sPadL)
+    Write-Host " $($script:UI.VLine)" -NoNewline -ForegroundColor $script:Theme.Border
+    Write-Host (" " * $sPadL) -NoNewline
+    Write-Host $clipped -NoNewline -ForegroundColor $script:Theme.Info
+    Write-Host (" " * $sPadR) -NoNewline
+    Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border
+}
+
+function Format-MenuCell {
+    param([string]$Text, [int]$Width)
+    if ($Text.Length -gt $Width) {
+        return $Text.Substring(0, $Width - 1) + [char]0x2026
+    }
+    return $Text.PadRight($Width)
+}
+
+function Write-MenuRow {
+    param(
+        [hashtable]$Left,
+        [hashtable]$Right
+    )
+    Write-Host " $($script:UI.VLine) " -NoNewline -ForegroundColor $script:Theme.Border
+
+    if (-not $Left) {
+        Write-Host (" " * 39) -NoNewline
+    }
+    elseif ($Left.Type -eq 'Header') {
+        $hdr = "$($script:UI.Bullet) $($Left.Text)"
+        Write-Host (Format-MenuCell $hdr 39) -NoNewline -ForegroundColor $script:Theme.Section
+    }
+    else {
+        $numColor = if ($Left.NumColor) { $Left.NumColor } else { $script:Theme.MenuNumber }
+        $txtColor = if ($Left.TxtColor) { $Left.TxtColor } else { $script:Theme.MenuText }
+        $numStr = ("[{0,-2}] " -f $Left.Key)
+        Write-Host $numStr -NoNewline -ForegroundColor $numColor
+        Write-Host (Format-MenuCell $Left.Text 34) -NoNewline -ForegroundColor $txtColor
+    }
+
+    Write-Host "$($script:UI.VLine) " -NoNewline -ForegroundColor $script:Theme.Border
+
+    if (-not $Right) {
+        Write-Host (" " * 40) -NoNewline
+    }
+    elseif ($Right.Type -eq 'Header') {
+        $hdr = "$($script:UI.Bullet) $($Right.Text)"
+        Write-Host (Format-MenuCell $hdr 40) -NoNewline -ForegroundColor $script:Theme.Section
+    }
+    else {
+        $numColor = if ($Right.NumColor) { $Right.NumColor } else { $script:Theme.MenuNumber }
+        $txtColor = if ($Right.TxtColor) { $Right.TxtColor } else { $script:Theme.MenuText }
+        $numStr = ("[{0,-2}] " -f $Right.Key)
+        Write-Host $numStr -NoNewline -ForegroundColor $numColor
+        Write-Host (Format-MenuCell $Right.Text 35) -NoNewline -ForegroundColor $txtColor
+    }
+
+    Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border
+}
+
+$script:BannerLines = @(
+    ' __    __   ______   ________  __    __   ______  '
+    '|  \  |  \ /      \ |        \|  \  /  \ /      \ '
+    '| $$\ | $$|  $$$$$$\| $$$$$$$$ \$$\/  $$|  $$$$$$\'
+    '| $$$\| $$| $$   \$$| $$__      >$$  $$ | $$___\$$'
+    '| $$$$\ $$| $$      | $$  \    /  $$$$\  \$$    \ '
+    '| $$\$$ $$| $$   __ | $$$$$   |  $$ \$$\ _\$$$$$$\'
+    '| $$ \$$$$| $$__/  \| $$_____ | $$  | $$|  \__| $$'
+    '| $$  \$$$ \$$    $$| $$     \| $$  | $$ \$$    $$'
+    ' \$$   \$$  \$$$$$$  \$$$$$$$$ \$$   \$$  \$$$$$$ '
+)
+
+function Write-BannerFrame {
+    param([int]$Frame = 0, [int]$Width = 86)
+    $lineCount = $script:BannerLines.Count
+    $highlightPos = $Frame % ($lineCount + 6)
+    for ($i = 0; $i -lt $lineCount; $i++) {
+        $dist = [math]::Abs($i - $highlightPos)
+        $color = if ($dist -eq 0) { 'White' } elseif ($dist -eq 1) { 'Cyan' } else { 'DarkCyan' }
+        Write-Centered $script:BannerLines[$i] $color $Width
+    }
+}
+
+function Start-BannerAnimation {
+    param([int]$StartRow, [int]$StatusRow = -1, [int]$Width = 86)
+    try {
+        if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return }
+        $origTop = [Console]::CursorTop
+        $origLeft = [Console]::CursorLeft
+        $origVis = [Console]::CursorVisible
+        [Console]::CursorVisible = $false
+        $frame = 0
+        $lastSec = -1
+        try {
+            while (-not [Console]::KeyAvailable) {
+                [Console]::SetCursorPosition(0, $StartRow)
+                Write-BannerFrame -Frame $frame -Width $Width
+                $nowSec = (Get-Date).Second
+                if ($StatusRow -ge 0 -and $nowSec -ne $lastSec) {
+                    $lastSec = $nowSec
+                    [Console]::SetCursorPosition(0, $StatusRow)
+                    Write-StatusBarLine -Text (Get-LiveSystemStatus -UseCache) -Inner 82
+                }
+                $frame = ($frame + 1) % 15
+                Start-Sleep -Milliseconds 110
+            }
+        }
+        finally {
+            [Console]::SetCursorPosition($origLeft, $origTop)
+            [Console]::CursorVisible = $origVis
+        }
+    }
+    catch {
+        Write-Debug $_.Exception.Message
+    }
+}
+
+function Show-DiskHealth {
+    Clear-Host
+    Write-Title (Get-Translation 'DiskHealth_Title')
+    Write-Host ""
+    try {
+        $disks = @(Get-PhysicalDisk -ErrorAction Stop)
+        if ($disks.Count -eq 0) {
+            Write-CustomWarning (Get-Translation 'DiskHealth_None')
+        }
+        else {
+            foreach ($d in $disks) {
+                $sizeGB = [math]::Round($d.Size / 1GB, 1)
+                $hColor = switch ($d.HealthStatus) {
+                    'Healthy' { $script:Theme.Success }
+                    'Warning' { $script:Theme.Warning }
+                    default { $script:Theme.Error }
+                }
+                Write-Host "  $($script:UI.Bullet) $($d.FriendlyName)" -ForegroundColor $script:Theme.Title
+                Write-Host "    Type / Bus : $($d.MediaType) / $($d.BusType)  |  Size: $sizeGB GB"
+                Write-Host "    Health     : " -NoNewline
+                Write-Host "$($d.HealthStatus)" -ForegroundColor $hColor
+                try {
+                    $rel = $d | Get-StorageReliabilityCounter -ErrorAction SilentlyContinue
+                    if ($rel) {
+                        $tempStr = if ($rel.Temperature -gt 0) { "$($rel.Temperature) C" } else { "N/A" }
+                        $wearStr = if ($null -ne $rel.Wear) { "$($rel.Wear)%" } else { "N/A" }
+                        Write-Host "    Temp / Wear: $tempStr  |  Wear: $wearStr" -ForegroundColor $script:Theme.Info
+                    }
+                }
+                catch {}
+                Write-Host ""
+            }
+        }
+    }
+    catch {
+        Write-CustomError "Failed to read disk health: $($_.Exception.Message)"
+    }
+    Read-Host " $(Get-Translation 'PressAnyKey')"
+}
+
+function New-SystemRestorePoint {
+    Clear-Host
+    Write-Title (Get-Translation 'Restore_Title')
+    Write-Host ""
+    if (-not (Request-Confirm (Get-Translation 'Restore_Confirm'))) { return }
+    try {
+        Write-Info (Get-Translation 'Restore_Creating')
+        Enable-ComputerRestore -Drive "C:\" -ErrorAction SilentlyContinue
+        $desc = "ncexs Toolkit Backup $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+        Checkpoint-Computer -Description $desc -RestorePointType "MODIFY_SETTINGS" -ErrorAction Stop
+        Write-Success ((Get-Translation 'Restore_Done') + " ($desc)")
+    }
+    catch {
+        Write-CustomWarning "Could not create restore point: $($_.Exception.Message)"
+        Write-Info "Note: Windows limits restore points to once every 24 hours by default."
+    }
+    Read-Host "`n $(Get-Translation 'PressAnyKey')"
+}
+
+function Show-PrivacyTweaksMenu {
+    do {
+        Clear-Host
+        Write-Title (Get-Translation 'Privacy_Title')
+
+        $telPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection"
+        $adPath = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo"
+        $cdmPath = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager"
+
+        $telVal = (Get-ItemProperty -Path $telPath -Name "AllowTelemetry" -ErrorAction SilentlyContinue).AllowTelemetry
+        $adVal = (Get-ItemProperty -Path $adPath -Name "Enabled" -ErrorAction SilentlyContinue).Enabled
+        $cdmVal = (Get-ItemProperty -Path $cdmPath -Name "SubscribedContent-338388Enabled" -ErrorAction SilentlyContinue).'SubscribedContent-338388Enabled'
+
+        $telState = if ($telVal -eq 0) { "OFF (Private)" } else { "DEFAULT" }
+        $adState = if ($adVal -eq 0) { "OFF (Private)" } else { "ON / DEFAULT" }
+        $cdmState = if ($cdmVal -eq 0) { "OFF (Private)" } else { "ON / DEFAULT" }
+
+        Write-Host "`n  [Current Status]" -ForegroundColor $script:Theme.Section
+        Write-Host "    Telemetry        : $telState"
+        Write-Host "    Advertising ID   : $adState"
+        Write-Host "    Start Menu Tips  : $cdmState"
+
+        Write-Host "`n [1] Disable Telemetry (Minimal/Off)"
+        Write-Host " [2] Disable Advertising ID"
+        Write-Host " [3] Disable Start Menu Suggestions & Tips"
+        Write-Host " [4] Apply All Privacy Tweaks" -ForegroundColor $script:Theme.Highlight
+        Write-Host " [5] Restore All to Windows Default"
+        Write-Host " [6] Back`n"
+
+        $c = Read-Host " $($script:UI.PromptSym) $(Get-Translation 'SelectOption')"
+        try {
+            switch ($c) {
+                "1" {
+                    if (-not (Test-Path $telPath)) { New-Item -Path $telPath -Force | Out-Null }
+                    Set-ItemProperty -Path $telPath -Name "AllowTelemetry" -Type DWord -Value 0 -ErrorAction Stop
+                    Write-Success "Telemetry set to minimal/off."
+                }
+                "2" {
+                    if (-not (Test-Path $adPath)) { New-Item -Path $adPath -Force | Out-Null }
+                    Set-ItemProperty -Path $adPath -Name "Enabled" -Type DWord -Value 0 -ErrorAction Stop
+                    Write-Success "Advertising ID disabled."
+                }
+                "3" {
+                    if (-not (Test-Path $cdmPath)) { New-Item -Path $cdmPath -Force | Out-Null }
+                    foreach ($name in @('SubscribedContent-338388Enabled', 'SubscribedContent-338389Enabled', 'SystemPaneSuggestionsEnabled', 'SoftLandingEnabled')) {
+                        Set-ItemProperty -Path $cdmPath -Name $name -Type DWord -Value 0 -ErrorAction SilentlyContinue
+                    }
+                    Write-Success "Start Menu suggestions & tips disabled."
+                }
+                "4" {
+                    if (-not (Test-Path $telPath)) { New-Item -Path $telPath -Force | Out-Null }
+                    Set-ItemProperty -Path $telPath -Name "AllowTelemetry" -Type DWord -Value 0 -ErrorAction Stop
+                    if (-not (Test-Path $adPath)) { New-Item -Path $adPath -Force | Out-Null }
+                    Set-ItemProperty -Path $adPath -Name "Enabled" -Type DWord -Value 0 -ErrorAction Stop
+                    if (-not (Test-Path $cdmPath)) { New-Item -Path $cdmPath -Force | Out-Null }
+                    foreach ($name in @('SubscribedContent-338388Enabled', 'SubscribedContent-338389Enabled', 'SystemPaneSuggestionsEnabled', 'SoftLandingEnabled')) {
+                        Set-ItemProperty -Path $cdmPath -Name $name -Type DWord -Value 0 -ErrorAction SilentlyContinue
+                    }
+                    Write-Success "All privacy tweaks applied."
+                }
+                "5" {
+                    Remove-ItemProperty -Path $telPath -Name "AllowTelemetry" -ErrorAction SilentlyContinue
+                    Set-ItemProperty -Path $adPath -Name "Enabled" -Type DWord -Value 1 -ErrorAction SilentlyContinue
+                    foreach ($name in @('SubscribedContent-338388Enabled', 'SubscribedContent-338389Enabled', 'SystemPaneSuggestionsEnabled', 'SoftLandingEnabled')) {
+                        Set-ItemProperty -Path $cdmPath -Name $name -Type DWord -Value 1 -ErrorAction SilentlyContinue
+                    }
+                    Write-Success "Restored privacy settings to Windows default."
+                }
+                "6" { return }
+                default { Write-CustomWarning (Get-Translation 'Invalid_Option') }
+            }
+        }
+        catch {
+            Write-CustomError "Failed to update setting: $($_.Exception.Message)"
+        }
+        Start-Sleep -Seconds 1
+    } while ($true)
+}
+
+function Get-StartupEntries {
+    $entries = @()
+    $regSpecs = @(
+        @{ Scope = 'HKCU'; Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; DisabledPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run-Disabled'; Enabled = $true },
+        @{ Scope = 'HKCU'; Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run-Disabled'; DisabledPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; Enabled = $false },
+        @{ Scope = 'HKLM'; Path = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run'; DisabledPath = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run-Disabled'; Enabled = $true },
+        @{ Scope = 'HKLM'; Path = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run-Disabled'; DisabledPath = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run'; Enabled = $false }
+    )
+    foreach ($spec in $regSpecs) {
+        if (Test-Path $spec.Path) {
+            $props = Get-ItemProperty -Path $spec.Path -ErrorAction SilentlyContinue
+            if ($props) {
+                foreach ($p in $props.PSObject.Properties) {
+                    if ($p.Name -notmatch '^PS(Path|ParentPath|ChildName|Drive|Provider)$') {
+                        $entries += [PSCustomObject]@{
+                            Type        = 'Registry'
+                            Scope       = $spec.Scope
+                            Name        = $p.Name
+                            Value       = [string]$p.Value
+                            SourcePath  = $spec.Path
+                            TargetPath  = $spec.DisabledPath
+                            Enabled     = $spec.Enabled
+                        }
+                    }
+                }
+            }
+        }
+    }
+    $folders = @(
+        @{ Scope = 'UserFolder'; Path = [Environment]::GetFolderPath('Startup') },
+        @{ Scope = 'AllFolder'; Path = [Environment]::GetFolderPath('CommonStartup') }
+    )
+    foreach ($f in $folders) {
+        if ($f.Path -and (Test-Path $f.Path)) {
+            Get-ChildItem -Path $f.Path -File -ErrorAction SilentlyContinue | ForEach-Object {
+                $isDis = $_.Extension -ieq '.disabled'
+                $entries += [PSCustomObject]@{
+                    Type       = 'Folder'
+                    Scope      = $f.Scope
+                    Name       = $_.Name
+                    Value      = $_.FullName
+                    SourcePath = $_.FullName
+                    TargetPath = ''
+                    Enabled    = (-not $isDis)
+                }
+            }
+        }
+    }
+    return @($entries)
+}
+
+function Show-StartupManager {
+    do {
+        Clear-Host
+        Write-Title (Get-Translation 'Startup_Title')
+        Write-Host ""
+        $items = @(Get-StartupEntries)
+        if ($items.Count -eq 0) {
+            Write-CustomWarning (Get-Translation 'Startup_None')
+            Read-Host "`n $(Get-Translation 'PressAnyKey')"
+            return
+        }
+        for ($i = 0; $i -lt $items.Count; $i++) {
+            $it = $items[$i]
+            $state = if ($it.Enabled) { "[ON ]" } else { "[OFF]" }
+            $color = if ($it.Enabled) { $script:Theme.Success } else { $script:Theme.Warning }
+            Write-Host (" [{0,-2}] " -f ($i + 1)) -NoNewline -ForegroundColor $script:Theme.MenuNumber
+            Write-Host "$state " -NoNewline -ForegroundColor $color
+            Write-Host ("[{0}] {1}" -f $it.Scope, $it.Name)
+        }
+        Write-Host "`n Enter number to toggle ON/OFF, or [0] to Back" -ForegroundColor $script:Theme.Info
+        $sel = Read-Host " $($script:UI.PromptSym) $(Get-Translation 'SelectOption')"
+        if ($sel -eq "0" -or -not $sel) { return }
+        if ($sel -match '^\d+$' -and [int]$sel -ge 1 -and [int]$sel -le $items.Count) {
+            $it = $items[[int]$sel - 1]
+            try {
+                if ($it.Type -eq 'Registry') {
+                    if (-not (Test-Path $it.TargetPath)) { New-Item -Path $it.TargetPath -Force | Out-Null }
+                    Set-ItemProperty -Path $it.TargetPath -Name $it.Name -Value $it.Value -ErrorAction Stop
+                    Remove-ItemProperty -Path $it.SourcePath -Name $it.Name -ErrorAction Stop
+                }
+                else {
+                    if ($it.Enabled) {
+                        Rename-Item -LiteralPath $it.SourcePath -NewName ($it.Name + '.disabled') -ErrorAction Stop
+                    }
+                    else {
+                        $restored = $it.Name -replace '\.disabled$', ''
+                        Rename-Item -LiteralPath $it.SourcePath -NewName $restored -ErrorAction Stop
+                    }
+                }
+                Write-Success "Toggled: $($it.Name)"
+            }
+            catch {
+                Write-CustomError "Failed: $($_.Exception.Message)"
+            }
+            Start-Sleep -Seconds 1
+        }
+        else {
+            Write-CustomWarning (Get-Translation 'Invalid_Option')
+            Start-Sleep -Seconds 1
+        }
+    } while ($true)
+}
+
+function Show-TopProcesses {
+    $protected = @('System', 'Idle', 'csrss', 'wininit', 'winlogon', 'lsass', 'services', 'smss', 'svchost', 'explorer')
+    do {
+        Clear-Host
+        Write-Title (Get-Translation 'Process_Title')
+        Write-Host ""
+        $procs = @(Get-Process -ErrorAction SilentlyContinue | Sort-Object WorkingSet64 -Descending | Select-Object -First 12)
+        Write-Host ("  {0,-8} {1,-26} {2,10} {3,10}" -f "PID", "Process Name", "RAM (MB)", "CPU (s)") -ForegroundColor $script:Theme.Section
+        Write-Host ("  " + ([string]$script:UI.HLine * 58)) -ForegroundColor $script:Theme.Border
+        foreach ($p in $procs) {
+            $ramMB = [math]::Round($p.WorkingSet64 / 1MB, 1)
+            $cpuSec = if ($null -ne $p.CPU) { [math]::Round($p.CPU, 1) } else { 0 }
+            $pName = Format-MenuCell $p.ProcessName 26
+            Write-Host ("  {0,-8} {1} {2,10} {3,10}" -f $p.Id, $pName, $ramMB, $cpuSec)
+        }
+        Write-Host "`n [R] Refresh   [K] End Process by PID   [0] Back`n" -ForegroundColor $script:Theme.Info
+        $c = Read-Host " $($script:UI.PromptSym) $(Get-Translation 'SelectOption')"
+        if ($c -eq "0") { return }
+        elseif ($c -match '^[Kk]$') {
+            $pidStr = Read-Host " Enter PID to stop"
+            if ($pidStr -match '^\d+$') {
+                $target = Get-Process -Id ([int]$pidStr) -ErrorAction SilentlyContinue
+                if (-not $target) {
+                    Write-CustomWarning "PID $pidStr not found."
+                }
+                elseif ($protected -contains $target.ProcessName) {
+                    Write-CustomError "Protected system process '$($target.ProcessName)' cannot be terminated here."
+                }
+                elseif (Request-Confirm "Force close '$($target.ProcessName)' (PID $pidStr)?") {
+                    try {
+                        Stop-Process -Id ([int]$pidStr) -Force -ErrorAction Stop
+                        Write-Success "Stopped $($target.ProcessName) (PID $pidStr)."
+                    }
+                    catch {
+                        Write-CustomError "Failed: $($_.Exception.Message)"
+                    }
+                }
+                Start-Sleep -Seconds 1
+            }
+        }
+    } while ($true)
+}
+
+function Show-LargeFileFinder {
+    do {
+        Clear-Host
+        Write-Title (Get-Translation 'Large_Title')
+        Write-Host "`n $(Get-Translation 'Dup_Folder_Prompt')" -ForegroundColor $script:Theme.Section
+        Write-Host " [1] Downloads"
+        Write-Host " [2] Documents"
+        Write-Host " [3] Pictures"
+        Write-Host " [4] Videos"
+        Write-Host " [5] Desktop"
+        Write-Host " [6] Drive C:\"
+        Write-Host " [7] Custom Folder Path"
+        Write-Host " [8] Back`n"
+
+        $fc = Read-Host " $($script:UI.PromptSym) $(Get-Translation 'SelectOption')"
+        $scanPath = switch ($fc) {
+            "1" { Join-Path $env:USERPROFILE "Downloads" }
+            "2" { Join-Path $env:USERPROFILE "Documents" }
+            "3" { Join-Path $env:USERPROFILE "Pictures" }
+            "4" { Join-Path $env:USERPROFILE "Videos" }
+            "5" { Join-Path $env:USERPROFILE "Desktop" }
+            "6" { "C:\" }
+            "7" { (Read-Host " $(Get-Translation 'Dup_Custom_Prompt')").Trim('"') }
+            "8" { return }
+            default { $null }
+        }
+        if (-not $scanPath -or -not (Test-Path -Path $scanPath -PathType Container)) {
+            Write-CustomWarning (Get-Translation 'Dup_Path_Invalid')
+            Start-Sleep -Seconds 1
+            continue
+        }
+
+        Write-Host "`n Minimum size:" -ForegroundColor $script:Theme.Section
+        Write-Host " [1] 50 MB   [2] 100 MB   [3] 500 MB   [4] 1 GB"
+        $sc = Read-Host " $($script:UI.PromptSym) $(Get-Translation 'SelectOption')"
+        $minBytes = switch ($sc) {
+            "1" { 50MB }
+            "3" { 500MB }
+            "4" { 1GB }
+            default { 100MB }
+        }
+
+        Write-Info ((Get-Translation 'Dup_Scanning') -f $scanPath)
+        $files = @(Get-ChildItem -Path $scanPath -File -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.Length -ge $minBytes } |
+            Sort-Object Length -Descending |
+            Select-Object -First 20)
+
+        if ($files.Count -eq 0) {
+            Write-Success (Get-Translation 'Large_None')
+            Read-Host "`n $(Get-Translation 'PressAnyKey')"
+            continue
+        }
+
+        Write-Host ""
+        for ($i = 0; $i -lt $files.Count; $i++) {
+            $f = $files[$i]
+            Write-Host (" [{0,-2}] {1,10}  {2}" -f ($i + 1), (Format-ByteSize $f.Length), $f.FullName)
+        }
+
+        Write-Host "`n [M] Move file to Recycle Bin   [O] Open in Explorer   [E] Export CSV   [0] Back`n" -ForegroundColor $script:Theme.Info
+        $act = Read-Host " $($script:UI.PromptSym) $(Get-Translation 'SelectOption')"
+        if ($act -match '^[Mm]$') {
+            $num = Read-Host " Enter file number"
+            if ($num -match '^\d+$' -and [int]$num -ge 1 -and [int]$num -le $files.Count) {
+                $f = $files[[int]$num - 1]
+                if (Request-Confirm "Move '$(Split-Path $f.FullName -Leaf)' ($(Format-ByteSize $f.Length)) to Recycle Bin?") {
+                    try {
+                        Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction SilentlyContinue
+                        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile(
+                            $f.FullName,
+                            [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+                            [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin
+                        )
+                        Write-Success "Moved to Recycle Bin."
+                    }
+                    catch { Write-CustomError "Failed: $($_.Exception.Message)" }
+                }
+            }
+        }
+        elseif ($act -match '^[Oo]$') {
+            $num = Read-Host " Enter file number"
+            if ($num -match '^\d+$' -and [int]$num -ge 1 -and [int]$num -le $files.Count) {
+                Start-Process explorer.exe -ArgumentList "/select,`"$($files[[int]$num - 1].FullName)`""
+            }
+        }
+        elseif ($act -match '^[Ee]$') {
+            $csvPath = Join-Path $env:USERPROFILE ("Desktop\Large_Files_{0}.csv" -f (Get-Date -Format "yyyyMMdd_HHmmss"))
+            $files | Select-Object @{N='Size';E={Format-ByteSize $_.Length}}, Length, LastWriteTime, FullName |
+                Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8
+            Write-Success "Saved: $csvPath"
+        }
+        Read-Host "`n $(Get-Translation 'PressAnyKey')"
+    } while ($true)
+}
+
+function Invoke-PingTest {
+    Clear-Host
+    Write-Title (Get-Translation 'Ping_Title')
+    Write-Host ""
+    $targets = @()
+    try {
+        $gw = (Get-NetRoute -DestinationPrefix "0.0.0.0/0" -ErrorAction SilentlyContinue |
+            Sort-Object RouteMetric | Select-Object -First 1).NextHop
+        if ($gw) { $targets += @{ Name = "Default Gateway"; Host = $gw } }
+    }
+    catch {}
+    $targets += @(
+        @{ Name = "Cloudflare DNS"; Host = "1.1.1.1" },
+        @{ Name = "Google DNS"; Host = "8.8.8.8" },
+        @{ Name = "Quad9 DNS"; Host = "9.9.9.9" }
+    )
+
+    Write-Host ("  {0,-18} {1,-16} {2,10} {3,10} {4,10}" -f "Target", "Address", "Avg (ms)", "Loss (%)", "Status") -ForegroundColor $script:Theme.Section
+    Write-Host ("  " + ([string]$script:UI.HLine * 68)) -ForegroundColor $script:Theme.Border
+
+    foreach ($t in $targets) {
+        try {
+            $sent = 4
+            $replies = @(Test-Connection -ComputerName $t.Host -Count $sent -ErrorAction SilentlyContinue)
+            $recv = $replies.Count
+            $loss = [math]::Round((($sent - $recv) / $sent) * 100)
+            if ($recv -gt 0) {
+                $avg = [math]::Round(($replies | Measure-Object -Property ResponseTime -Average).Average, 1)
+                $status = if ($avg -lt 40 -and $loss -eq 0) { "Excellent" } elseif ($avg -lt 100 -and $loss -eq 0) { "Good" } else { "Fair" }
+                $color = if ($status -eq "Excellent") { $script:Theme.Success } elseif ($status -eq "Good") { $script:Theme.Title } else { $script:Theme.Warning }
+                Write-Host ("  {0,-18} {1,-16} {2,10} {3,10} " -f $t.Name, $t.Host, $avg, $loss) -NoNewline
+                Write-Host ("{0,10}" -f $status) -ForegroundColor $color
+            }
+            else {
+                Write-Host ("  {0,-18} {1,-16} {2,10} {3,10} " -f $t.Name, $t.Host, "-", 100) -NoNewline
+                Write-Host ("{0,10}" -f "Timeout") -ForegroundColor $script:Theme.Error
+            }
+        }
+        catch {
+            Write-Host ("  {0,-18} {1,-16} {2,10} {3,10} " -f $t.Name, $t.Host, "-", 100) -NoNewline
+            Write-Host ("{0,10}" -f "Error") -ForegroundColor $script:Theme.Error
+        }
+    }
+    Read-Host "`n $(Get-Translation 'PressAnyKey')"
+}
+
+
+function Show-MainMenu {
+    $inner = 82
+    $leftW = 40
+    $rightW = 41
+    $hFull = [string]$script:UI.HLine * $inner
+    $hLeft = [string]$script:UI.HLine * $leftW
+    $hRight = [string]$script:UI.HLine * $rightW
+
+    $script:BannerStartRow = 0
+    try {
+        if (-not [Console]::IsOutputRedirected) {
+            $script:BannerStartRow = [Console]::CursorTop
+        }
+    }
+    catch {}
+    Write-BannerFrame -Frame 0 -Width 86
+
+    Write-Host (" {0}{1}{2}" -f $script:UI.TopLeft, $hFull, $script:UI.TopRight) -ForegroundColor $script:Theme.Border
+
+    $title = "ncexs Toolkit  //  $($script:ToolkitVersion)"
+    $padL = [math]::Max(0, [math]::Floor(($inner - $title.Length) / 2))
+    $padR = [math]::Max(0, $inner - $title.Length - $padL)
+    Write-Host " $($script:UI.VLine)" -NoNewline -ForegroundColor $script:Theme.Border
+    Write-Host (" " * $padL) -NoNewline
+    Write-Host $title -NoNewline -ForegroundColor $script:Theme.Special
+    Write-Host (" " * $padR) -NoNewline
+    Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border
+
+    $script:StatusStartRow = -1
+    try {
+        if (-not [Console]::IsOutputRedirected) {
+            $script:StatusStartRow = [Console]::CursorTop
+        }
+    }
+    catch {}
+    Write-StatusBarLine -Text (Get-LiveSystemStatus) -Inner $inner
+
+    Write-Host (" {0}{1}{2}" -f $script:UI.LeftT, $hFull, $script:UI.RightT) -ForegroundColor $script:Theme.Border
+
+    $fLang = "[L] $(Get-Translation 'Menu_Footer_Lang') ($($script:Language))"
+    $fExit = "[29] $(Get-Translation 'Menu_Footer_Exit')"
+    $sep = "    $($script:UI.VLine)    "
+    $topBarLen = $fLang.Length + $sep.Length + $fExit.Length
+    $tPadL = [math]::Max(0, [math]::Floor(($inner - $topBarLen) / 2))
+    $tPadR = [math]::Max(0, $inner - $topBarLen - $tPadL)
+
+    Write-Host " $($script:UI.VLine)" -NoNewline -ForegroundColor $script:Theme.Border
+    Write-Host (" " * $tPadL) -NoNewline
+    Write-Host $fLang -NoNewline -ForegroundColor $script:Theme.Special
+    Write-Host $sep -NoNewline -ForegroundColor $script:Theme.Border
+    Write-Host $fExit -NoNewline -ForegroundColor $script:Theme.Exit
+    Write-Host (" " * $tPadR) -NoNewline
+    Write-Host "$($script:UI.VLine)" -ForegroundColor $script:Theme.Border
+
+    Write-Host (" {0}{1}{2}{3}{4}" -f $script:UI.LeftT, $hLeft, $script:UI.TopT, $hRight, $script:UI.RightT) -ForegroundColor $script:Theme.Border
+
+    $leftRows = @(
+        @{ Type = 'Header'; Text = (Get-Translation 'Menu_Cat_System') },
+        @{ Key = '1'; Text = (Get-Translation 'Menu_Option1') },
+        @{ Key = '2'; Text = (Get-Translation 'Menu_Option2') },
+        @{ Key = '3'; Text = (Get-Translation 'Menu_Option3') },
+        @{ Key = '4'; Text = (Get-Translation 'Menu_Option4') },
+        @{ Key = '5'; Text = (Get-Translation 'Menu_Option5') },
+        @{ Key = '6'; Text = (Get-Translation 'Menu_Option6') },
+        $null,
+        @{ Type = 'Header'; Text = (Get-Translation 'Menu_Cat_Optimize') },
+        @{ Key = '7'; Text = (Get-Translation 'Menu_Option7') },
+        @{ Key = '8'; Text = (Get-Translation 'Menu_Option8') },
+        @{ Key = '9'; Text = (Get-Translation 'Menu_Option9') },
+        @{ Key = '10'; Text = (Get-Translation 'Menu_Option10') },
+        @{ Key = '11'; Text = (Get-Translation 'Menu_Option11') },
+        $null,
+        @{ Type = 'Header'; Text = (Get-Translation 'Menu_Cat_Apps') },
+        @{ Key = '12'; Text = (Get-Translation 'Menu_Option12') },
+        @{ Key = '13'; Text = (Get-Translation 'Menu_Option13') },
+        @{ Key = '14'; Text = (Get-Translation 'Menu_Option14') }
+    )
+
+    $rightRows = @(
+        @{ Type = 'Header'; Text = (Get-Translation 'Menu_Cat_Cleanup') },
+        @{ Key = '15'; Text = (Get-Translation 'Menu_Option15') },
+        @{ Key = '16'; Text = (Get-Translation 'Menu_Option16') },
+        @{ Key = '17'; Text = (Get-Translation 'Menu_Option17') },
+        @{ Key = '18'; Text = (Get-Translation 'Menu_Option18') },
+        $null,
+        @{ Type = 'Header'; Text = (Get-Translation 'Menu_Cat_Storage') },
+        @{ Key = '19'; Text = (Get-Translation 'Menu_Option19') },
+        @{ Key = '20'; Text = (Get-Translation 'Menu_Option20') },
+        @{ Key = '21'; Text = (Get-Translation 'Menu_Option21'); NumColor = $script:Theme.Highlight; TxtColor = $script:Theme.Highlight },
+        @{ Key = '22'; Text = (Get-Translation 'Menu_Option22'); NumColor = $script:Theme.Highlight; TxtColor = $script:Theme.Highlight },
+        @{ Key = '23'; Text = (Get-Translation 'Menu_Option23'); NumColor = $script:Theme.Highlight; TxtColor = $script:Theme.Highlight },
+        $null,
+        @{ Type = 'Header'; Text = (Get-Translation 'Menu_Cat_Network') },
+        @{ Key = '24'; Text = (Get-Translation 'Menu_Option24') },
+        @{ Key = '25'; Text = (Get-Translation 'Menu_Option25') },
+        @{ Key = '26'; Text = (Get-Translation 'Menu_Option26') },
+        @{ Key = '27'; Text = (Get-Translation 'Menu_Option27') },
+        @{ Key = '28'; Text = (Get-Translation 'Menu_Option28') }
+    )
+
+    $maxRows = [math]::Max($leftRows.Count, $rightRows.Count)
+    for ($i = 0; $i -lt $maxRows; $i++) {
+        $l = if ($i -lt $leftRows.Count) { $leftRows[$i] } else { $null }
+        $r = if ($i -lt $rightRows.Count) { $rightRows[$i] } else { $null }
+        Write-MenuRow -Left $l -Right $r
+    }
+
+    Write-Host (" {0}{1}{2}{3}{4}" -f $script:UI.BottomLeft, $hLeft, $script:UI.BottomT, $hRight, $script:UI.BottomRight) -ForegroundColor $script:Theme.Border
+    Write-Host ""
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
@@ -1472,16 +2612,20 @@ if ($MyInvocation.InvocationName -ne '.') {
         }
         Clear-Host
         Show-MainMenu
-        $choice = Read-Host " $(Get-Translation 'SelectOption')"
+        Write-Host " $($script:UI.PromptSym) $(Get-Translation 'SelectOption'): " -NoNewline -ForegroundColor $script:Theme.Prompt
+        Start-BannerAnimation -StartRow $script:BannerStartRow -StatusRow $script:StatusStartRow -Width 86
+        $choice = Read-Host
         switch ($choice) {
             "0" { Invoke-CompactOS }; "1" { Show-SystemInfo }; "2" { Show-SystemHealthMenu }
-            "3" { Invoke-OneClickMaintenance }; "4" { Show-UpdateDriverMenu }; "5" { Clear-RAM }
-            "6" { Invoke-Defragment }; "7" { Show-PowerMenu }; "8" { Invoke-VisualPerf }
-            "9" { Show-AdvancedUninstaller }; "10" { Set-RemoteDesktop }
-            "11" { Clear-JunkFile }; "12" { Invoke-OptimizeApps }; "13" { Clear-BrowserCache }
-            "14" { Clear-RecycleBin-Menu }; "15" { Open-DiskCleanup }; "16" { Clear-EventLogs }
-            "17" { Invoke-NetworkRepair }; "18" { Show-DNSMenu }; "19" { Invoke-WifiGrabber }
-            "20" { exit }
+            "3" { Invoke-OneClickMaintenance }; "4" { Show-UpdateDriverMenu }; "5" { Show-DiskHealth }
+            "6" { New-SystemRestorePoint }; "7" { Clear-RAM }; "8" { Invoke-Defragment }
+            "9" { Show-PowerMenu }; "10" { Invoke-VisualPerf }; "11" { Show-PrivacyTweaksMenu }
+            "12" { Show-AdvancedUninstaller }; "13" { Show-StartupManager }; "14" { Show-TopProcesses }
+            "15" { Clear-JunkFile }; "16" { Invoke-OptimizeApps }; "17" { Clear-BrowserCache }
+            "18" { Clear-RecycleBin-Menu }; "19" { Open-DiskCleanup }; "20" { Clear-EventLogs }
+            "21" { Invoke-CompactOS }; "22" { Show-DuplicateFinderMenu }; "23" { Show-LargeFileFinder }
+            "24" { Invoke-NetworkRepair }; "25" { Show-DNSMenu }; "26" { Invoke-WifiGrabber }
+            "27" { Invoke-PingTest }; "28" { Set-RemoteDesktop }; "29" { exit }
             "L" { if ($script:Language -eq "EN") { $script:Language = "ID" } else { $script:Language = "EN" } }
             default { Write-CustomWarning (Get-Translation 'Invalid_Option'); Start-Sleep -Seconds 1 }
         }

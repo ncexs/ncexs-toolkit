@@ -7,10 +7,19 @@ on:
     paths:
       - "**/*.ps1"
       - ".github/workflows/build.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "**/*.ps1"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
 
     steps:
       - name: 🧩 Checkout Repository
@@ -19,23 +28,30 @@ jobs:
       - name: 🔍 Scan PowerShell with PSScriptAnalyzer
         shell: powershell
         run: |
-          Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser -ErrorAction SilentlyContinue
-          $results = Invoke-ScriptAnalyzer -Path ./ncexs-Toolkit.ps1 -Recurse -Severity Error
-          if ($results) {
-              $results | Format-Table
-              Write-Error "PSScriptAnalyzer mendeteksi kesalahan atau peringatan keamanan!"
-              exit 1
-          } else {
-              Write-Host "Analisis statis aman! Tidak ditemukan masalah kritis."
+          if (-not (Get-Module -ListAvailable -Name PSScriptAnalyzer)) {
+            Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force -Scope CurrentUser | Out-Null
+            Set-PSRepository -Name PSGallery -InstallationPolicy Trusted -ErrorAction SilentlyContinue
+            Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser -SkipPublisherCheck
           }
-
+          Import-Module PSScriptAnalyzer -Force
+          $results = Invoke-ScriptAnalyzer -Path ./ncexs-Toolkit.ps1 -Severity Error
+          if ($results) {
+            $results | Format-Table -AutoSize
+            Write-Error "PSScriptAnalyzer detected critical errors!"
+            exit 1
+          }
+          Write-Host "[PASS] Static analysis clean. No critical errors found."
 
       - name: 🧪 Run Pester Tests
         shell: powershell
         run: |
           Write-Host "=== Running Pester Tests ==="
-          Get-Module Pester -ListAvailable | Format-Table Name, Version, Path
-          Import-Module Pester -RequiredVersion 3.4.0 -Force -ErrorAction SilentlyContinue
+          if (-not (Get-Module -ListAvailable -Name Pester | Where-Object { $_.Version -eq [version]'3.4.0' })) {
+            Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force -Scope CurrentUser | Out-Null
+            Set-PSRepository -Name PSGallery -InstallationPolicy Trusted -ErrorAction SilentlyContinue
+            Install-Module -Name Pester -RequiredVersion 3.4.0 -Force -Scope CurrentUser -SkipPublisherCheck
+          }
+          Import-Module Pester -RequiredVersion 3.4.0 -Force
           Write-Host "Loaded Pester version: $((Get-Module Pester).Version)"
           $testPath = "Tests/Ncexs-Toolkit.Tests.ps1"
           if (Test-Path $testPath) {
@@ -43,21 +59,17 @@ jobs:
             if ($results.FailedCount -gt 0) {
               Write-Error "[FAIL] Some tests failed: $($results.FailedCount) test(s) failed."
               exit 1
-            } else {
-              Write-Host "[PASS] All tests passed successfully!"
             }
+            Write-Host "[PASS] All tests passed successfully!"
           } else {
-            Write-Host "[WARN] Test file not found at $testPath - skipping tests."
+            Write-Error "[FAIL] Test file not found at $testPath."
+            exit 1
           }
 
       - name: 🛡️ VirusTotal Scan
-        env:
-          VT_API_KEY: ${{ secrets.VT_API_KEY }}
         if: ${{ env.VT_API_KEY != '' }}
         uses: crazy-max/ghaction-virustotal@v5
         with:
           vt_api_key: ${{ secrets.VT_API_KEY }}
           files: |
             ./ncexs-Toolkit.ps1
-
-

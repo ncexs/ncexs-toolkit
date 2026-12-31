@@ -68,13 +68,13 @@ Describe "ncexs-Toolkit Tests" {
         It "Should translate standard English menu titles correctly" {
             $script:Language = "EN"
             $translation = Get-Translation "Menu_Title"
-            $translation | Should Be "ncexs Toolkit v3.5.1 Hotfix"
+            $translation | Should Be "ncexs Toolkit v4.0.0 New Year 2027 Edition"
         }
 
         It "Should translate standard Indonesian menu titles correctly" {
             $script:Language = "ID"
             $translation = Get-Translation "Menu_Title"
-            $translation | Should Be "ncexs Toolkit v3.5.1 Hotfix"
+            $translation | Should Be "ncexs Toolkit v4.0.0 New Year 2027 Edition"
         }
     }
 
@@ -111,5 +111,78 @@ Describe "ncexs-Toolkit Tests" {
             
             Assert-VerifiableMocks
         }
+    }
+}
+
+Describe "Duplicate File Finder Tests" {
+    . $ToolkitPath
+
+    It "Should format byte sizes cleanly" {
+        Format-ByteSize 512 | Should Be "512 B"
+        Format-ByteSize 2048 | Should Be "2.00 KB"
+        Format-ByteSize 1048576 | Should Be "1.00 MB"
+        Format-ByteSize 1073741824 | Should Be "1.00 GB"
+    }
+
+    It "Should detect identical files by SHA-256 and remove only duplicates" {
+        $tmpDir = Join-Path $env:TEMP ("ncexs_duptest_" + [guid]::NewGuid().ToString("N"))
+        New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+        try {
+            $contentA = "hello duplicate world 2027"
+            $contentB = "different unique file 2027"
+            $file1 = Join-Path $tmpDir "original.txt"
+            $file2 = Join-Path $tmpDir "copy1.txt"
+            $file3 = Join-Path $tmpDir "unique.txt"
+
+            Set-Content -Path $file1 -Value $contentA -NoNewline
+            Set-Content -Path $file2 -Value $contentA -NoNewline
+            Set-Content -Path $file3 -Value $contentB -NoNewline
+
+            (Get-Item $file1).LastWriteTime = (Get-Date).AddMinutes(-10)
+            (Get-Item $file2).LastWriteTime = (Get-Date)
+
+            $groups = @(Find-DuplicateFiles -Path $tmpDir -MinSizeBytes 1 -ExcludeSystemDirs:$false)
+            $groups.Count | Should Be 1
+            $groups[0].Files.Count | Should Be 2
+
+            $res = Remove-DuplicateFiles -Groups $groups -KeepStrategy 'Oldest' -Mode 'Permanent'
+            $res.DeletedCount | Should Be 1
+            $res.FailedCount | Should Be 0
+            (Test-Path $file1) | Should Be $true
+            (Test-Path $file2) | Should Be $false
+            (Test-Path $file3) | Should Be $true
+        }
+        finally {
+            Remove-Item -Path $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
+Describe "v4.0.0 UI & Translation Completeness Tests" {
+    . $ToolkitPath
+
+    It "Should define all Menu_Option1..29 keys in both EN and ID" {
+        foreach ($lang in @("EN", "ID")) {
+            $script:Language = $lang
+            for ($i = 1; $i -le 29; $i++) {
+                $key = "Menu_Option$i"
+                $val = Get-Translation $key
+                $val | Should Not Be $key
+                ($val.Length -gt 0) | Should Be $true
+            }
+        }
+    }
+
+    It "Should pad and truncate menu cells accurately" {
+        (Format-MenuCell "Hello" 10).Length | Should Be 10
+        $trunc = Format-MenuCell "Very Long Menu Title Here" 10
+        $trunc.Length | Should Be 10
+        $trunc.EndsWith([char]0x2026) | Should Be $true
+    }
+
+    It "Should build a live system status string containing date and role" {
+        $status = Get-LiveSystemStatus
+        ($status.Length -gt 10) | Should Be $true
+        ($status -match "ADMIN|USER") | Should Be $true
     }
 }

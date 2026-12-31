@@ -1,4 +1,4 @@
-﻿# 🧰 ncexs Toolkit (NT)
+# 🧰 ncexs Toolkit (NT)
 
 🌐 [English](../README.md) | **Bahasa Indonesia** | [Basa Jawa](README.jv.md) | [Basa Sunda](README.su.md) | [हिन्दी](README.hi.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [العربية](README.ar.md)
 
@@ -8,41 +8,45 @@
 [![Windows](https://img.shields.io/badge/Windows-7%2B-0078D4?style=flat&logo=windows)](#)
 [![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5D2D8C?style=flat&logo=powershell)](#)
 
-✨ **All-in-One Windows Toolkit** – Alat pembersih, optimisasi, dan pemeliharaan PC Windows dalam satu dashboard terminal yang menawan dan berkecepatan tinggi.
+✨ **All-in-One Windows Toolkit (v4.0.0 New Year 2027 Edition)** – Alat pembersih, pencari duplikat, optimasi, dan pemeliharaan PC Windows dalam satu dashboard terminal modern dengan jam real-time dan status sistem langsung.
 
 ---
 
 ## 🔥 Fitur Unggulan & Modul
 
 ### ⚡ Quick Fix & Diagnostik
-* **Pelacakan Progres Langsung:** Pantau jalannya tugas secara real-time dengan umpan balik persentase dan bar visual langsung di terminal Anda.
-* **Pemeriksa Kesehatan Sistem:** Memanggil SFC, DISM bawaan, dan pemindaian non-destruktif `chkdsk /scan` dengan render UI kustom agar Anda tahu persis jalannya progres pemicu kesehatan Windows Anda.
-* **Menu Diagnostik & Laporan Sistem:** Sub-menu khusus yang berisi PC Audit HTML, analisa kesehatan baterai, lisensi Windows, dan status kompatibilitas Windows 11.
-* **Pemeriksa Kompatibilitas Windows 11:** Memeriksa kesiapan perangkat keras termasuk mode boot UEFI, status Secure Boot, dan spesifikasi TPM 2.0.
+* **Cek Kesehatan SSD/HDD (S.M.A.R.T.):** Menampilkan model disk fisik, tipe media, status kesehatan, suhu, dan tingkat *wear*.
+* **System Restore Point Creator:** Buat titik pemulihan Windows satu klik sebelum melakukan optimasi besar.
+* **Pemeriksa Kesehatan Sistem:** Memanggil SFC, DISM bawaan, dan pemindaian non-destruktif `chkdsk /scan`.
+* **Laporan Audit PC & Lisensi:** Ekspor laporan Audit PC HTML (termasuk aplikasi `HKLM` & `HKCU` dan skor WinSAT), laporan kesehatan baterai, dan cek status aktivasi Windows.
 
 ### 🧹 Penyimpanan & Pembersihan
-* **Kompresi Compact OS:** Kini bersifat **dua arah** (mendukung kompresi file OS dan dekompresi kembali ke default), menghemat **2GB – 5GB** ruang penyimpanan.
-* **Pembersih Mendalam Sistem & Aplikasi:** Menggabungkan pembersihan sampah sistem, cache aplikasi (WhatsApp, Discord, Spotify, Steam, Telegram, Teams, Zoom, Skype, Epic Games, GOG), dan Windows Event Logs ke dalam satu menu pembersih serbaguna. Mendukung pembersihan senyap (silent) di dalam Pemeliharaan Satu Klik.
-* **Smart App Uninstaller:** Pencarian fuzzy cepat melalui registri sistem aktif untuk mencari dan menjalankan uninstaller bawaan secara instan.
-* **Recycle Bin & Disk Cleanup:** Mengosongkan file sampah di Recycle Bin dengan aman atau memicu utilitas bawaan Windows Disk Cleanup dengan cepat.
+* **Pencari & Pembersih File Duplikat:** Deteksi akurat 2 tahap (ukuran byte + hash **SHA-256**) dengan opsi Recycle Bin, simpan file terlama/terbaru, proteksi folder sistem, dan ekspor CSV.
+* **Pencari File Besar:** Menemukan 20 file terbesar (≥50 MB hingga ≥1 GB) dengan opsi pindah ke Recycle Bin, buka di Explorer, dan ekspor CSV.
+* **Kompresi Compact OS:** **Dua arah** (kompres & dekompres ke default), menghemat **2GB – 5GB** ruang penyimpanan.
+* **Junk & App Cleaner (Enhanced):** Membersihkan file temp, Delivery Optimization, CrashDumps/WER, shader cache GPU (DirectX/NVIDIA/AMD/Intel), cache aplikasi, Recycle Bin, dan Event Logs.
+* **Smart App Uninstaller:** Pencarian cepat di registri `HKLM` dan `HKCU` untuk menjalankan uninstaller.
 
-### 🛠️ Pusat Pemeliharaan Sistem
-* **Pemeliharaan Satu Klik:** Melakukan pemeliharaan sistem otomatis (pembersihan sampah, pembersihan DNS, pemindaian SFC/DISM) dengan tetap mempertahankan Recycle Bin untuk menghindari hilangnya file penting milik pengguna.
-* **Pengelola Startup (Startup Manager):** Fitur interaktif untuk melihat, mengaktifkan, atau menonaktifkan aplikasi startup dari Registry dan folder Startup.
-* **Pengelola Remote Desktop (RDP):** Mengaktifkan/menonaktifkan RDP secara instan dan mengonfigurasi aturan Windows Firewall yang diperlukan.
-* **Pembersih Cache Browser:** Membersihkan database cache dari Google Chrome, Microsoft Edge, dan Mozilla Firefox.
+### 🛠️ Pemeliharaan & Aplikasi
+* **Pemeliharaan Satu Klik:** Pembersihan sampah otomatis, flush DNS, dan scan SFC/DISM dengan tetap menjaga Recycle Bin.
+* **Startup Manager:** Melihat dan mengatur ON/OFF entri startup Registry (`HKCU`/`HKLM`) dan folder Startup secara *reversible*.
+* **Monitor Proses RAM/CPU:** Menampilkan 12 proses pemakan RAM terbesar dengan penutupan proses berproteksi sistem.
+* **Pembersih Cache Browser:** Pembersihan khusus cache lintas profil untuk Chrome, Edge, Brave, Vivaldi, Opera/GX, dan Firefox (tidak menyentuh cookies atau login).
 
-### ⚡ Performa & Optimasi
-* **Optimasi Memori:** Mengosongkan *working set* RAM yang tidak terpakai untuk membebaskan memori fisik, menampilkan statistik "Sebelum & Sesudah" RAM yang jelas di terminal.
-* **Visual FX Booster:** Mengoptimalkan responsivitas sistem dan mempercepat efek transisi visual (MenuShowDelay) secara instan.
-* **Skema Daya Pintar:** Memulihkan skema daya tersembunyi (High Performance vs Balanced) dan mengoptimalkan tingkat kecerahan layar.
-* **Optimasi Drive:** Menjalankan rutinitas defrag/trim cerdas dengan aturan pengecualian otomatis untuk partisi sistem dan partisi tersembunyi.
+### ⚡ Performa, Privasi & Optimasi
+* **Optimasi Memori:** Mengosongkan *working set* RAM dengan statistik "Sebelum & Sesudah".
+* **Visual FX Booster:** Mempercepat delay transisi menu (`MenuShowDelay`).
+* **Skema Daya Pintar:** Pilihan High Performance, Balanced, Power Saver, dan **Ultimate Performance**.
+* **Privacy & Telemetry Tweaks:** Toggle *reversible* untuk Telemetry, Advertising ID, dan saran/tips Start Menu.
+* **Optimasi Drive:** Rutinitas defrag/TRIM cerdas untuk Drive `C:`.
 
-### 🌐 Jaringan & Alat Admin
-* **Perbaikan Jaringan:** Mengotomatiskan 5 alat perbaikan penting (reset TCP/IP, reset Winsock, flush DNS, release/renew IP) untuk memulihkan konektivitas internet yang bermasalah.
-* **Pengubah DNS:** Mengalihkan DNS dengan cepat ke Cloudflare (1.1.1.1), Google DNS (8.8.8.8), Quad9, AdGuard (Blokir Iklan), atau default (DHCP). Secara otomatis menerapkan konfigurasi ke **semua adapter jaringan fisik yang aktif** secara bersamaan.
-* **Wi-Fi Password Recovery:** Memulihkan dan menampilkan kunci keamanan WPA/WPA2 untuk semua jaringan lokal yang pernah tersimpan di PC Anda.
-* **Update & Backup Driver:** Memperbarui semua aplikasi terinstal via `winget` secara massal dan mengekspor driver pihak ketiga aktif ke folder aman `C:\DriversBackup`.
+### 🌐 Jaringan & Remote Tools
+* **Perbaikan Jaringan:** Mengotomatiskan IP release/renew, flush DNS, reset Winsock, dan reset TCP/IP.
+* **Pengubah DNS:** Beralih cepat ke Cloudflare (1.1.1.1), Google (8.8.8.8), Quad9, AdGuard, atau DHCP pada semua adapter fisik aktif.
+* **Wi-Fi Password Recovery:** Menampilkan kunci keamanan jaringan Wi-Fi yang tersimpan.
+* **Tes Ping & Latensi:** Menguji latensi dan *packet loss* ke Gateway, Cloudflare, Google, dan Quad9.
+* **Remote Desktop (RDP) Manager:** Mengaktifkan/menonaktifkan RDP dan aturan Firewall secara instan.
+* **Update & Backup Driver:** Update massal aplikasi via `winget` dan backup driver aktif ke `C:\DriversBackup`.
 
 ---
 

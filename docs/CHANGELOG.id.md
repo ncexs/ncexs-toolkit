@@ -1,3 +1,33 @@
+# 🚀 ncexs Toolkit v4.0.0 New Year 2027 Edition
+
+🌐 [English](../CHANGELOG.md) | **Bahasa Indonesia** | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)
+
+## 🎉 ncexs Toolkit – Edisi Spesial Tahun Baru 2027 (v4.0.0)
+
+### ✨ Fitur Baru
+- **Pencari & Pembersih File Duplikat (`[22]`)**: Deteksi akurat 2 tahap (ukuran byte + verifikasi **SHA-256**) dengan preset folder, filter ukuran minimum, pindah ke Recycle Bin atau hapus permanen, pilihan simpan file terlama/terbaru, proteksi folder sistem, serta ekspor CSV. Selalu menyisakan minimal 1 file asli per grup.
+- **Pencari File Besar (`[23]`)**: Memindai folder atau Drive `C:\` untuk file besar (≥50 MB / 100 MB / 500 MB / 1 GB), menampilkan 20 terbesar dengan opsi pindah ke Recycle Bin, buka di Explorer, dan ekspor CSV.
+- **Cek Kesehatan SSD/HDD / S.M.A.R.T. (`[5]`)**: Menampilkan model disk fisik, tipe media (SSD/HDD/NVMe), bus, status kesehatan, suhu (°C), dan tingkat *wear* (%).
+- **Buat System Restore Point (`[6]`)**: Membuat titik pemulihan Windows satu klik dengan penanganan batas frekuensi 24 jam Windows.
+- **Privacy & Telemetry Tweaks (`[11]`)**: Toggle *reversible* untuk Windows Telemetry, Advertising ID, dan saran/tips Start Menu lengkap dengan status aktif dan opsi pulihkan ke default.
+- **Startup Manager (`[13]`)**: Melihat dan mengatur ON/OFF entri startup Registry (`HKCU`/`HKLM` Run) serta folder Startup secara aman dan bisa dikembalikan.
+- **Monitor Proses RAM/CPU (`[14]`)**: Menampilkan 12 proses pemakan RAM terbesar dengan refresh dan penutupan proses berproteksi sistem berdasarkan PID.
+- **Tes Ping & Latensi (`[27]`)**: Menguji latensi dan *packet loss* ke Default Gateway, Cloudflare (`1.1.1.1`), Google (`8.8.8.8`), dan Quad9 (`9.9.9.9`).
+
+### 🎨 Pembaruan UI/UX Terminal Modern
+- **Menu 2 Kolom Simetris & Terkategori**: 14 item kiri & 14 item kanan (19 baris masing-masing) dalam 6 kategori dengan penomoran urut (`1`–`28`), serta `[L] Bahasa` dan `[29] Keluar` di bar atas.
+- **Animasi Banner `ncexs` Halus**: Logo ASCII `ncexs` selalu tampil di menu utama dengan sapuan *shimmer* `DarkCyan` → `Cyan` → `White` saat menunggu input.
+- **Tanggal, Jam Real-Time & Status Sistem**: Jam berjalan real-time bersama nama PC, sisa RAM, sisa Drive `C:`, dan badge `ADMIN`/`USER`. Bar header `ncexs` dengan tanggal/jam juga tampil di setiap sub-menu.
+
+### 🐛 Perbaikan & Modernisasi
+- **Peningkatan Pembersih Cache Browser**: Mendukung semua profil Chrome/Edge plus Brave, Vivaldi, Opera/GX, dan Firefox — tetap hanya menghapus cache tanpa menyentuh cookies, sesi, atau login tersimpan.
+- **Peningkatan Junk Cleaner**: Helper `Remove-PathItemsSafely` dan target baru untuk Delivery Optimization, CrashDumps/WER, serta Shader Cache DirectX/NVIDIA/AMD/Intel.
+- **Upgrade Uninstaller & Audit Report PC**: Deteksi aplikasi per-user (`HKCU`), pengurutan unik, `HtmlEncode`, dan tahun copyright dinamis.
+- **Upgrade Menu Daya**: Menambah **Power Saver** dan **Ultimate Performance** (buka & aktifkan).
+- **Perbaikan Elevasi & Locale**: Fallback elevasi `$PSCommandPath`/`$PSScriptRoot`, format ukuran `InvariantCulture`, proteksi `@(...)` pada DNS Changer, format uptime terlokalisasi, dan navigasi `Y`/`T` kembali pada prompt subfolder Duplicate Finder.
+
+---
+
 # 🚀 ncexs Toolkit v3.5.1 Hotfix
 
 🌐 [English](../CHANGELOG.md) | **Bahasa Indonesia** | [Basa Jawa](CHANGELOG.jv.md) | [Basa Sunda](CHANGELOG.su.md) | [हिन्दी](CHANGELOG.hi.md) | [Русский](CHANGELOG.ru.md) | [日本語](CHANGELOG.ja.md) | [한국어](CHANGELOG.ko.md) | [中文](CHANGELOG.zh.md) | [العربية](CHANGELOG.ar.md)

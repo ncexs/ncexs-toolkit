@@ -1,4 +1,4 @@
-﻿# 🧰 ncexs Toolkit (NT)
+# 🧰 ncexs Toolkit (NT)
 
 🌐 **English** | [Bahasa Indonesia](docs/README.id.md) | [Basa Jawa](docs/README.jv.md) | [Basa Sunda](docs/README.su.md) | [हिन्दी](docs/README.hi.md) | [Русский](docs/README.ru.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [中文](docs/README.zh.md) | [العربية](docs/README.ar.md)
 
@@ -8,41 +8,45 @@
 [![Windows](https://img.shields.io/badge/Windows-7%2B-0078D4?style=flat&logo=windows)](#)
 [![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5D2D8C?style=flat&logo=powershell)](#)
 
-✨ **All-in-One Windows Toolkit** – Simple, fast, and safe tools to clean, optimize, and maintain your PC through a gorgeous terminal-based dashboard.
+✨ **All-in-One Windows Toolkit (v4.0.0 New Year 2027 Edition)** – Simple, fast, and safe tools to clean, deduplicate, optimize, and maintain your PC through a modern terminal dashboard with live clock and system status.
 
 ---
 
 ## 🔥 Key Features & Modules
 
 ### ⚡ Quick Fix & Diagnostics
-* **Live Progress Tracking:** Follow task execution in real-time with beautiful percentage-based feedback indicators directly in your terminal.
-* **Live Health Check:** Invokes native `SFC`, `DISM`, and non-destructive `chkdsk /scan` tools with custom UI rendering so you never have to guess when the task completes.
-* **System Diagnostics & Reports:** Dedicated sub-menu containing PC Audit HTML export, battery health report, license activation check, and Windows 11 compatibility check.
-* **Windows 11 Compatibility Checker:** Validates UEFI boot mode, Secure Boot state, and TPM 2.0 specifications.
+* **Disk Health (S.M.A.R.T.):** Checks physical SSD/HDD/NVMe model, health status, temperature, and wear percentage.
+* **System Restore Point Creator:** One-click safety backup before major tweaks or deep cleans.
+* **Live Health Check:** Invokes native `SFC`, `DISM`, and non-destructive `chkdsk /scan` tools with clear step tracking.
+* **PC Audit & Reports:** Exports a sleek HTML PC Audit report (including `HKLM` & `HKCU` apps and WinSAT scores), battery health report, and Windows license activation check.
 
 ### 🧹 Storage & Clean Up
-* **Compact OS Compression:** Rebuilt to be **bidirectional** (supports both compressing OS files and decompressing back to default), safely saving **2GB – 5GB** of storage.
-* **System & App Deep Cleaner:** Merges System Junk, App Caches (WhatsApp, Discord, Spotify, Steam, Telegram, Teams, Zoom, Skype, Epic Games, GOG), and Windows Event Logs into one single deep cleaning utility. Supports silent operation in One-Click Maintenance.
-* **Smart App Uninstaller:** Quick fuzzy search through active system registries to find and run uninstallation scripts immediately.
-* **Recycle Bin & Disk Cleanup:** Safely purges deleted files or triggers the native Windows Cleanup interface instantly.
+* **Duplicate File Finder & Cleaner:** 2-stage exact deduplication (byte size + **SHA-256** hash) with Recycle Bin support, keep-oldest/keep-newest rules, system path protection, and CSV export.
+* **Large File Finder:** Finds the top 20 largest files (≥50 MB to ≥1 GB) with Recycle Bin move, Open in Explorer, and CSV export.
+* **Compact OS Compression:** **Bidirectional** (compress & restore default), safely saving **2GB – 5GB** of storage.
+* **Enhanced Junk & App Cleaners:** Safely removes temp files, Delivery Optimization, CrashDumps/WER, GPU shader caches (DirectX/NVIDIA/AMD/Intel), app caches, Recycle Bin, and Event Logs.
+* **Smart App Uninstaller:** Fuzzy search across `HKLM` and `HKCU` registries to uninstall apps quickly.
 
-### 🛠️ PC Maintenance Suite
-* **One-Click Maintenance:** Performs fully automated system maintenance (junk clean, DNS flush, SFC/DISM scan) while intelligently preserving the Recycle Bin to prevent loss of important user files.
-* **Startup Manager:** Interactive manager to list, enable, or disable registry and folder startup applications.
-* **Remote Desktop (RDP) Manager:** Turn RDP on/off instantly and configures required Windows Firewall rules.
-* **Browser Cache Cleaner:** Cleans accumulated cache databases from Google Chrome, Microsoft Edge, and Mozilla Firefox.
+### 🛠️ PC Maintenance & Apps
+* **One-Click Maintenance:** Automated junk clean, DNS flush, and SFC/DISM scan while preserving your Recycle Bin.
+* **Startup Manager:** Interactive, reversible ON/OFF toggle for Registry (`HKCU`/`HKLM`) and Startup folder items.
+* **Top RAM / CPU Process Monitor:** Live top 12 process view with protected PID termination.
+* **Browser Cache Cleaner:** Multi-profile cache-only cleanup for Chrome, Edge, Brave, Vivaldi, Opera/GX, and Firefox (never touches cookies or logins).
 
-### ⚡ Performance & Optimization
-* **Memory Optimizer:** Flushes unused active working sets to free up system memory, displaying precise "Before & After" RAM stats.
-* **Visual FX Booster:** Tweaks system responsiveness and speeds up visual transition delay (MenuShowDelay) instantly.
-* **Smart Power Plans:** Restores hidden system power plans (High Performance vs. Balanced) and optimizes active brightness defaults.
-* **Drive Optimizer:** Runs smart defrag/trim routines with exclusion rules for system and hidden partitions.
+### ⚡ Performance, Privacy & Optimization
+* **Memory Optimizer:** Flushes unused working sets to free RAM with "Before & After" stats.
+* **Visual FX Booster:** Speeds up UI menu delay (`MenuShowDelay`).
+* **Smart Power Plans:** Switch between High Performance, Balanced, Power Saver, and **Ultimate Performance**.
+* **Privacy & Telemetry Tweaks:** Reversible toggles for Telemetry, Advertising ID, and Start Menu suggestions/tips.
+* **Drive Optimizer:** Smart defrag/TRIM routine for Drive `C:`.
 
-### 🌐 Network & Admin Tools
-* **Network Repair Suite:** Automates 5 critical repair tools (TCP/IP stack reset, Winsock reset, DNS flush, IP release/renew) to restore broken connectivity.
-* **DNS Profile Switcher:** Rapidly toggle between Cloudflare (1.1.1.1), Google DNS (8.8.8.8), Quad9, AdGuard (Ad-blocking), or standard DHCP. Automatically applies configurations to **all active physical network adapters** simultaneously.
-* **Wi-Fi Password Recovery:** Retrieves and displays security keys for all saved local networks.
-* **Updates & Driver Backups:** Run bulk updates for all installed apps using `winget` and exports active third-party drivers to `C:\DriversBackup`.
+### 🌐 Network & Remote Tools
+* **Network Repair Suite:** Automates IP release/renew, DNS flush, Winsock reset, and TCP/IP reset.
+* **DNS Profile Switcher:** Toggle Cloudflare (1.1.1.1), Google (8.8.8.8), Quad9, AdGuard, or DHCP across all active physical adapters.
+* **Wi-Fi Password Recovery:** Displays saved Wi-Fi security keys.
+* **Ping & Latency Tester:** Tests latency and packet loss against your Gateway, Cloudflare, Google, and Quad9.
+* **Remote Desktop (RDP) Manager:** Toggle RDP and Windows Firewall rules instantly.
+* **Updates & Driver Backups:** Bulk updates with `winget` and exports drivers to `C:\DriversBackup`.
 
 ---
 
